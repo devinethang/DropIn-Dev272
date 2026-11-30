@@ -70,6 +70,27 @@ export type Database = {
           },
         ];
       };
+      profiles: {
+        Row: {
+          id: string;
+          username: string;
+          avatar_url: string | null;
+          bio: string | null;
+        };
+        Insert: {
+          id: string;
+          username: string;
+          avatar_url?: string | null;
+          bio?: string | null;
+        };
+        Update: {
+          id?: string;
+          username?: string;
+          avatar_url?: string | null;
+          bio?: string | null;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;

@@ -311,4 +311,70 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
   },
+
+  ProfileContainer: {
+    flexGrow: 1,
+    padding: 20,
+    paddingTop: 60,
+    gap: 20,
+    backgroundColor: colors.bg,
+  },
+
+  ProfileHeader: {
+    alignItems: "center",
+    gap: 10,
+    paddingVertical: 20,
+  },
+
+  ProfileAvatar: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    backgroundColor: colors.surface,
+  },
+
+  ProfileUsername: {
+    fontSize: 26,
+    fontWeight: "700",
+    color: colors.text,
+    marginTop: 8,
+  },
+
+  ProfileButton: {
+    backgroundColor: colors.primary,
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 10,
+  },
+
+  ProfileAccountRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 12,
+  },
+
+  ProfileAccountText: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: colors.text,
+  },
+
+  ProfileDivider: {
+    height: 1,
+    backgroundColor: colors.border,
+  },
+
+  ProfileDeleteText: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: colors.error,
+  },
+
+  ProfileDeleteArrow: {
+    color: colors.error,
+    fontSize: 22,
+  },
 });

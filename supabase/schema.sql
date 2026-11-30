@@ -45,3 +45,70 @@ $$;
 create trigger add_game_host
 after insert on public.games
 for each row execute function public.add_game_host();
+
+create table public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text not null unique,
+  avatar_url text,
+  bio text
+);
+
+create unique index if not exists profiles_username_lower_unique
+on public.profiles (lower(username));
+
+grant select, insert, update on public.profiles to authenticated;
+
+alter table public.profiles enable row level security;
+
+create policy "Anyone signed in can search profiles"
+on public.profiles for select to authenticated
+using (true);
+
+create policy "Users can create their own profile"
+on public.profiles for insert to authenticated
+with check (auth.uid() = id);
+
+create policy "Users can update their own profile"
+on public.profiles for update to authenticated
+using (auth.uid() = id)
+with check (auth.uid() = id);
+
+insert into storage.buckets (
+  id,
+  name,
+  public,
+  file_size_limit,
+  allowed_mime_types
+)
+values (
+  'avatars',
+  'avatars',
+  false,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp']
+);
+
+create policy "Authenticated users can view profile photos"
+on storage.objects for select to authenticated
+using (bucket_id = 'avatars');
+
+create policy "Users can upload their own profile photos"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'avatars'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+
+create policy "Users can update their own profile photos"
+on storage.objects for update to authenticated
+using (
+  bucket_id = 'avatars'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+
+create policy "Users can delete their own profile photos"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'avatars'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
