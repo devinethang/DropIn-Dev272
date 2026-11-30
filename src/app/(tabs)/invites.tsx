@@ -141,7 +141,16 @@ export default function Invites() {
       <View
         style={styles.card}
       >
-        <Text>Game</Text>
+        <Text
+        style={[
+          styles.cardSub,
+          {
+            marginTop: 8,
+            fontSize: 15,
+          },
+        ]}>
+          Game
+        </Text>
         <TextInput
           style={styles.input}
           onChangeText={setGame}
@@ -150,7 +159,16 @@ export default function Invites() {
           onPress={Keyboard.dismiss}
         />
 
-        <Text>Player</Text>
+        <Text
+        style={[
+          styles.cardSub,
+          {
+            marginTop: 8,
+            fontSize: 15,
+          },
+        ]}>
+          Player
+        </Text>
         <TextInput
           style={styles.input}
           onChangeText={setEmail}
