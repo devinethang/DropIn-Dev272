@@ -52,7 +52,7 @@ export default function ProfileScreen() {
         if (error) throw error;
 
         if (data) {
-          setUsername(data.username);
+          setUsername(data.username ?? "");
           setBio(data.bio ?? "");
           setAvatarPath(data.avatar_url ?? "");
         }
