@@ -3,7 +3,7 @@ import type { Session } from "@supabase/supabase-js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Alert, View } from "react-native";
 
 const queryClient = new QueryClient();
 
@@ -13,6 +13,10 @@ export default function RootLayout() {
   const segments = useSegments();
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [profileReady, setProfileReady] = useState<string | null>(null);
+
+  const userId = session?.user.id;
+  const username = session?.user.user_metadata.username;
 
   useEffect(() => {
     supabase.auth
@@ -25,6 +29,10 @@ export default function RootLayout() {
     const { data: listener } = supabase.auth.onAuthStateChange(
       (_event, currentSession) => {
         setSession(currentSession);
+
+        if (!currentSession) {
+          setProfileReady(null);
+        }
       },
     );
 
@@ -32,16 +40,75 @@ export default function RootLayout() {
   }, [supabase]);
 
   useEffect(() => {
+    if (!userId) return;
+
+    let active = true;
+
+    const initializeProfile = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("id")
+          .eq("id", userId)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data && typeof username === "string" && username.trim()) {
+          const { error: insertError } = await supabase.from("profiles").upsert(
+            {
+              id: userId,
+              username: username.trim(),
+            },
+            {
+              onConflict: "id",
+              ignoreDuplicates: true,
+            },
+          );
+
+          if (insertError) {
+            if (insertError.code === "23505") {
+              if (active) {
+                Alert.alert(
+                  "Username Unavailable",
+                  "Please choose another username through Edit Profile.",
+                );
+              }
+            } else {
+              throw insertError;
+            }
+          }
+        }
+      } catch {
+        if (active) {
+          Alert.alert("Error", "Unable to initialize your profile.");
+        }
+      } finally {
+        if (active) {
+          setProfileReady(userId);
+        }
+      }
+    };
+
+    initializeProfile();
+
+    return () => {
+      active = false;
+    };
+  }, [supabase, userId, username]);
+
+  useEffect(() => {
     if (loading) return;
 
-    const onSignInScreen = segments[0] === "sign-in";
+    const onAuthScreen =
+      segments[0] === "sign-in" || segments[0] === "register";
 
-    if (!session && !onSignInScreen) {
+    if (!session && !onAuthScreen) {
       router.replace("/sign-in");
-    } else if (session && onSignInScreen) {
+    } else if (session && profileReady === session.user.id && onAuthScreen) {
       router.replace("/");
     }
-  }, [session, loading, segments, router]);
+  }, [session, loading, profileReady, segments, router]);
 
   if (loading) {
     return (
@@ -64,6 +131,7 @@ export default function RootLayout() {
         <Stack.Screen name="game/[id]" />
         <Stack.Screen name="create" options={{ title: "Create" }} />
         <Stack.Screen name="sign-in" options={{ title: "Sign In" }} />
+        <Stack.Screen name="register" options={{ title: "Register" }} />
       </Stack>
     </QueryClientProvider>
   );

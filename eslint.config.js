@@ -10,6 +10,7 @@ const eslintPluginPrettierRecommended = require("eslint-plugin-prettier/recommen
 module.exports = defineConfig([
   // Generated output: never lint it.
   globalIgnores(["dist/*", "coverage/*", ".expo/*"]),
+  globalIgnores(["supabase/functions/**"]),
 
   // Expo's recommended rules for React, React Native, TypeScript, and hooks.
   expoConfig,
