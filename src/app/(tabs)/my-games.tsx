@@ -1,9 +1,10 @@
 import { useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   Alert,
   FlatList,
   Pressable,
+  RefreshControl,
   StyleSheet,
   Text,
   View,
@@ -35,6 +36,18 @@ export default function MyGamesScreen() {
   const cancel = useCancelGame();
   const [tab, setTab] = useState<Tab>("joined");
   const userId = useCurrentUserId();
+
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      // Replace with your data-fetching logic
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
 
   const visible = useMemo(() => {
     const games = gamesQuery.data ?? [];
@@ -114,6 +127,7 @@ export default function MyGamesScreen() {
               />
             )
           }
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
         />
       </View>
     </SafeAreaView>

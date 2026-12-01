@@ -2,8 +2,8 @@ import { ChatUser, fetchDmList, searchUsers } from "@/api/messages";
 import { colors, styles } from "@/components/universal";
 import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { FlatList, Pressable, Text, TextInput, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { FlatList, Pressable, RefreshControl, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Messages() {
@@ -14,6 +14,18 @@ export default function Messages() {
 
   const query = search.trim();
   const isSearching = query.length > 0;
+
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      // Replace with your data-fetching logic
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
 
   useEffect(() => {
     if (!userId) return;
@@ -167,6 +179,7 @@ export default function Messages() {
               </Text>
             </View>
           }
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
         />
       </View>
     </SafeAreaView>

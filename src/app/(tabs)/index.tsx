@@ -3,11 +3,12 @@ import { GameQueryState } from "@/components/GameQueryState";
 import { formatGameDate, formatGameTime, type Game } from "@/data/games";
 import { useGames } from "@/hooks/useGames";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import {
   FlatList,
   Image,
   Pressable,
+  RefreshControl,
   ScrollView,
   Text,
   TextInput,
@@ -31,6 +32,18 @@ export default function Index() {
   const gamesQuery = useGames();
 
   const query = search.trim().toLowerCase();
+
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      // Replace with your data-fetching logic
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
 
   const filteredGames = (gamesQuery.data ?? []).filter((game) => {
     const matchesSport =
@@ -353,6 +366,7 @@ export default function Index() {
             </View>
           )
         }
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
       />
     </View>
   );
