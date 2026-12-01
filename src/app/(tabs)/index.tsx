@@ -3,7 +3,7 @@ import { GameQueryState } from "@/components/GameQueryState";
 import { formatGameDate, formatGameTime, type Game } from "@/data/games";
 import { useGames } from "@/hooks/useGames";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import {
   FlatList,
   Image,
@@ -29,6 +29,19 @@ export default function Index() {
   const [search, setSearch] = useState("");
   const [showAll, setShowAll] = useState(false);
   const gamesQuery = useGames();
+
+  const [refreshing, setRefreshing] = useState(false);
+  const [data, setData] = useState(['Item 1', 'Item 2', 'Item 3']);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      setData(['Updated Item 1', 'Updated Item 2', 'Updated Item 3']);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
 
   const query = search.trim().toLowerCase();
 
@@ -97,6 +110,7 @@ export default function Index() {
       <Text style={styles.cardSub}>{item.location}</Text>
     </Pressable>
   );
+  
 
   return (
     <View style={styles.container}>
@@ -353,6 +367,8 @@ export default function Index() {
             </View>
           )
         }
+        refreshing={refreshing}
+        onRefresh={onRefresh}
       />
     </View>
   );

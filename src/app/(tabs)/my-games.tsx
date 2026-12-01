@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   Alert,
   FlatList,
@@ -35,6 +35,18 @@ export default function MyGamesScreen() {
   const cancel = useCancelGame();
   const [tab, setTab] = useState<Tab>("joined");
   const userId = useCurrentUserId();
+  const [refreshing, setRefreshing] = useState(false);
+  const [data, setData] = useState(['Item 1', 'Item 2', 'Item 3']);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      setData(['Updated Item 1', 'Updated Item 2', 'Updated Item 3']);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
 
   const visible = useMemo(() => {
     const games = gamesQuery.data ?? [];
@@ -114,6 +126,8 @@ export default function MyGamesScreen() {
               />
             )
           }
+          refreshing={refreshing}
+          onRefresh={onRefresh}
         />
       </View>
     </SafeAreaView>
