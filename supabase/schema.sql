@@ -8,14 +8,34 @@ create table public.games (
   event_date timestamptz not null,
   location text not null,
   capacity integer not null check (capacity > 0),
-  created_by text not null
+  created_by uuid not null references auth.users(id)
 );
 
 create table public.participants (
   game_id uuid not null references public.games(id) on delete cascade,
-  user_id text not null,
+  user_id uuid not null references auth.users(id)
   primary key (game_id, user_id)
 );
+
+create table public.profiles (
+  id uuid not null,
+  avatar_url text null,
+  bio text null,
+  username text null,
+  constraint profiles_pkey primary key (id),
+  constraint profiles_id_fkey foreign KEY (id) references auth.users (id) on delete CASCADE
+) TABLESPACE pg_default;
+
+create table public.messages (
+  id uuid not null default gen_random_uuid (),
+  sender_id uuid not null default auth.uid (),
+  receiver_id uuid not null,
+  content text not null,
+  created_at timestamp with time zone not null default now(),
+  constraint messages_pkey primary key (id),
+  constraint messages_receiver_id_fkey foreign KEY (receiver_id) references profiles (id),
+  constraint messages_sender_id_fkey foreign KEY (sender_id) references profiles (id)
+) TABLESPACE pg_default;
 
 grant select, insert, update, delete on public.games, public.participants to anon, authenticated;
 
