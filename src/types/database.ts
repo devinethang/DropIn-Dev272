@@ -7,8 +7,8 @@ export type Json =
   | Json[];
 
 export type Database = {
-  // Allows to automatically instantiate createClient with correct options
-  //
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
     PostgrestVersion: "14.18";
   };
@@ -27,7 +27,7 @@ export type Database = {
         };
         Insert: {
           capacity: number;
-          created_by: string;
+          created_by?: string;
           description?: string | null;
           event_date: string;
           id?: string;
@@ -47,6 +47,80 @@ export type Database = {
         };
         Relationships: [];
       };
+      invitations: {
+        Row: {
+          created_at: string;
+          game_id: string;
+          id: string;
+          recipient_email: string;
+          sender_id: string;
+          status: string;
+        };
+        Insert: {
+          created_at?: string;
+          game_id: string;
+          id?: string;
+          recipient_email: string;
+          sender_id?: string;
+          status?: string;
+        };
+        Update: {
+          created_at?: string;
+          game_id?: string;
+          id?: string;
+          recipient_email?: string;
+          sender_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "invitations_game_id_fkey";
+            columns: ["game_id"];
+            isOneToOne: false;
+            referencedRelation: "games";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      messages: {
+        Row: {
+          content: string;
+          created_at: string;
+          id: string;
+          receiver_id: string;
+          sender_id: string;
+        };
+        Insert: {
+          content: string;
+          created_at?: string;
+          id?: string;
+          receiver_id: string;
+          sender_id?: string;
+        };
+        Update: {
+          content?: string;
+          created_at?: string;
+          id?: string;
+          receiver_id?: string;
+          sender_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "messages_receiver_id_fkey";
+            columns: ["receiver_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey";
+            columns: ["sender_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       participants: {
         Row: {
           game_id: string;
@@ -54,7 +128,7 @@ export type Database = {
         };
         Insert: {
           game_id: string;
-          user_id: string;
+          user_id?: string;
         };
         Update: {
           game_id?: string;
@@ -70,12 +144,39 @@ export type Database = {
           },
         ];
       };
+      profiles: {
+        Row: {
+          avatar_url: string | null;
+          bio: string | null;
+          id: string;
+          username: string | null;
+        };
+        Insert: {
+          avatar_url?: string | null;
+          bio?: string | null;
+          id: string;
+          username?: string | null;
+        };
+        Update: {
+          avatar_url?: string | null;
+          bio?: string | null;
+          id?: string;
+          username?: string | null;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      get_users: {
+        Args: { search?: string };
+        Returns: {
+          display_name: string;
+          id: string;
+        }[];
+      };
     };
     Enums: {
       [_ in never]: never;
