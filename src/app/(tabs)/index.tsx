@@ -31,13 +31,13 @@ export default function Index() {
   const gamesQuery = useGames();
 
   const [refreshing, setRefreshing] = useState(false);
-  const [data, setData] = useState(['Item 1', 'Item 2', 'Item 3']);
+  const [data, setData] = useState(["Item 1", "Item 2", "Item 3"]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
-      setData(['Updated Item 1', 'Updated Item 2', 'Updated Item 3']);
+      setData(["Updated Item 1", "Updated Item 2", "Updated Item 3"]);
     } finally {
       setRefreshing(false);
     }
@@ -110,7 +110,6 @@ export default function Index() {
       <Text style={styles.cardSub}>{item.location}</Text>
     </Pressable>
   );
-  
 
   return (
     <View style={styles.container}>
