@@ -1,174 +1,302 @@
 import { colors, styles } from "@/components/universal";
-import { getSupabase } from "@/lib/supabase";
-import { useRouter } from 'expo-router';
+import { useCurrentUserId } from "@/hooks/useCurrentUserId";
+import { useGames } from "@/hooks/useGames";
+import {
+  useAcceptInvite,
+  useDeclineInvite,
+  useReceivedInvites,
+  useSendInvite,
+} from "@/hooks/useInvitations";
+import { isValidEmail } from "@/lib/validateEmail";
+import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, Keyboard, Pressable, Text, TextInput, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Keyboard,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
+const ACCENT = "#2F55D4";
 
+function formatWhen(isoDate: string): string {
+  return new Date(isoDate).toLocaleString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
 
 export default function Invites() {
   const router = useRouter();
-  const [email, setEmail] = useState('');
-  const [game, setGame] = useState('');
-  const [loading, setLoading] = useState(false);
+  const userId = useCurrentUserId();
+  const {
+    data: games = [],
+    refetch: refetchGames,
+    isRefetching: gamesRefetching,
+  } = useGames();
+  const received = useReceivedInvites();
+  const sendInvite = useSendInvite();
+  const acceptInvite = useAcceptInvite();
+  const declineInvite = useDeclineInvite();
 
-  const handleSendInvite = async (async: any) => {
-    const isValidEmail = (email: string): boolean => {
-      const trimmed = email.trim();
-      const parts = trimmed.split('@');
-      
-      if (parts.length !== 2) return false;
-      
-      const [local, domain] = parts;
-      if (!local || !domain) return false;
-      
-      const domainParts = domain.split('.');
-      if (domainParts.length < 2) return false;
-      if (domainParts.some((part) => part.length === 0)) return false;
+  const [gameId, setGameId] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
 
-      return true;
-};
+  // Games you host or joined that are still upcoming and have open spots.
+  // Read the clock once when the screen opens (calling it on every render breaks React's purity rule).
+  const [now] = useState(() => Date.now());
+  const myGames = games.filter(
+    (game) =>
+      userId !== null &&
+      (game.created_by === userId || game.participant_ids.includes(userId)) &&
+      new Date(game.event_date).getTime() > now &&
+      game.participant_ids.length < game.capacity,
+  );
 
-    if (!isValidEmail) {
-      Alert.alert('Invalid Email', 'Please enter a valid email address.');
+  const handleSend = () => {
+    Keyboard.dismiss();
+    if (!gameId) {
+      Alert.alert("Choose a game", "Pick which game to invite them to.");
       return;
     }
-
-    if (loading) return;
-    setLoading(true);
-
-    try {
-      const { data: { user }, error: userError } = await getSupabase().auth.getUser();
-      if (userError || !user) throw new Error('You must be logged in to send invites.');
-      if (!game.trim()) throw new Error('You must have a game selected to send invites.');
-
-      const { data, error: insertError } = await (getSupabase() as any)
-        .from('invitations')
-        .insert({
-          email: isValidEmail,
-          invited_by: user.id,
-          game: game.trim()
-        })
-        .select()
-        .single();
-
-      if (insertError) throw insertError;
-
-      Alert.alert('Success', `Invitation sent to ${isValidEmail}`);
-      setEmail('');
-      router.back();
-    } catch (error: any) {
-      Alert.alert('Error', error.message || 'Failed to send invitation.');
-    } finally {
-      setLoading(false);
+    if (!isValidEmail(email)) {
+      setEmailError("Enter a valid email address.");
+      return;
     }
-  }
-  
+    setEmailError(null);
+
+    sendInvite.mutate(
+      { gameId, email },
+      {
+        onSuccess: () => {
+          Alert.alert("Invite sent", `We emailed ${email.trim()}.`);
+          setEmail("");
+        },
+        onError: (error) => Alert.alert("Couldn't send invite", error.message),
+      },
+    );
+  };
+
+  const handleAccept = (invitationId: string) => {
+    acceptInvite.mutate(invitationId, {
+      onSuccess: () =>
+        Alert.alert("You're in!", "The game is now in My Games › Joined."),
+      onError: (error) => Alert.alert("Couldn't join", error.message),
+    });
+  };
+
+  const handleDecline = (invitationId: string) => {
+    declineInvite.mutate(invitationId, {
+      onError: (error) => Alert.alert("Couldn't decline", error.message),
+    });
+  };
+
+  const answering = acceptInvite.isPending || declineInvite.isPending;
+  const invites = received.data ?? [];
+  const refreshing = received.isRefetching || gamesRefetching;
+  const onRefresh = () => {
+    void Promise.all([received.refetch(), refetchGames()]);
+  };
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{ paddingBottom: 40 }}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }
+    >
       <View style={{ marginTop: 55, marginBottom: 20 }}>
-        <Text style={styles.title}>Invites</Text>
-
-        <Text
-          style={[
-            styles.cardSub,
-            {
-              marginTop: 8,
-              fontSize: 15,
-            },
-          ]}
-        >
+        <Text style={styles.title} accessibilityRole="header">
+          Invites
+        </Text>
+        <Text style={[styles.cardSub, local.subtitle]}>
           Stay connected with your community.
         </Text>
       </View>
 
-      <Text
-        style={[
-          styles.cardSub,
-          {
-            marginTop: 8,
-            fontSize: 15,
-          },
-        ]}>
-          Invite a Player
-      </Text>
+      {/* Received invites */}
+      <Text style={[styles.cardSub, local.sectionLabel]}>Received invites</Text>
 
-      <View
-        style={[
-          styles.card,
-          {
-            alignItems: "center",
-            paddingVertical: 40,
-            paddingHorizontal: 24,
-          },
-        ]}
-      >
-        <Text
-          style={{
-            fontSize: 20,
-            fontWeight: "700",
-            color: colors.text,
-            marginBottom: 8,
-          }}
-        >
-          No invites yet
-        </Text>
+      {received.isLoading ? (
+        <View style={[styles.card, local.centered]}>
+          <ActivityIndicator />
+        </View>
+      ) : received.error ? (
+        <View style={[styles.card, local.centered]}>
+          <Text style={local.emptyTitle}>Couldn&apos;t load invites</Text>
+          <Pressable onPress={() => received.refetch()}>
+            <Text style={local.link}>Try again</Text>
+          </Pressable>
+        </View>
+      ) : invites.length === 0 ? (
+        <View style={[styles.card, local.centered]}>
+          <Text style={local.emptyTitle}>No invites yet</Text>
+          <Text style={local.emptyText}>
+            Invitations to join games will appear here.
+          </Text>
+        </View>
+      ) : (
+        invites.map((invite) => (
+          <View key={invite.id} style={styles.card}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`View ${invite.game?.title ?? "game"} details`}
+              onPress={() =>
+                router.push({
+                  pathname: "/game/[id]",
+                  params: { id: invite.game_id },
+                })
+              }
+            >
+              <Text style={local.gameTitle}>
+                {invite.game?.title ?? "Game"}
+              </Text>
+              {invite.game ? (
+                <>
+                  <Text style={local.gameMeta}>
+                    {invite.game.sport} · {formatWhen(invite.game.event_date)}
+                  </Text>
+                  <Text style={local.gameMeta}>{invite.game.location}</Text>
+                </>
+              ) : null}
+            </Pressable>
 
-        <Text
-          style={{
-            fontSize: 14,
-            color: colors.muted,
-            textAlign: "center",
-            lineHeight: 22,
-          }}
-        >
-          Invitations to join games will appear here soon.
-        </Text>
-      </View>
+            <View style={local.row}>
+              <Pressable
+                accessibilityRole="button"
+                style={[styles.button, local.flex]}
+                disabled={answering}
+                onPress={() => handleAccept(invite.id)}
+              >
+                <Text style={local.buttonText}>Accept</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                style={[local.outlineButton, local.flex]}
+                disabled={answering}
+                onPress={() => handleDecline(invite.id)}
+              >
+                <Text style={local.outlineText}>Decline</Text>
+              </Pressable>
+            </View>
+          </View>
+        ))
+      )}
 
-      
-      <Text
-        style={[
-          styles.cardSub,
-          {
-            marginTop: 8,
-            fontSize: 15,
-          },
-        ]}>
-          Invite a Player
-      </Text>
-      <View
-        style={styles.card}
-      >
-        <Text>Game</Text>
+      {/* Send an invite */}
+      <Text style={[styles.cardSub, local.sectionLabel]}>Invite a player</Text>
+      <View style={styles.card}>
+        <Text style={local.label}>Game</Text>
+        {myGames.length === 0 ? (
+          <Text style={local.emptyText}>
+            Host or join an upcoming game to invite players.
+          </Text>
+        ) : (
+          myGames.map((game) => {
+            const selected = game.id === gameId;
+            return (
+              <Pressable
+                key={game.id}
+                accessibilityRole="radio"
+                accessibilityState={{ selected }}
+                onPress={() => setGameId(game.id)}
+                style={[local.option, selected && local.optionSelected]}
+              >
+                <Text style={local.gameTitle}>{game.title}</Text>
+                <Text style={local.gameMeta}>
+                  {game.sport} · {formatWhen(game.event_date)}
+                </Text>
+              </Pressable>
+            );
+          })
+        )}
+
+        <Text style={[local.label, { marginTop: 12 }]}>Player email</Text>
         <TextInput
           style={styles.input}
-          onChangeText={setGame}
-          value={game}
-          placeholder='Placholder for games drop-down list' // I had a build for it, but bricked it trying to get it done, so I had to reclone.
-          onPress={Keyboard.dismiss}
-        />
-
-        <Text>Player</Text>
-        <TextInput
-          style={styles.input}
-          onChangeText={setEmail}
+          onChangeText={(text) => {
+            setEmail(text);
+            if (emailError) setEmailError(null);
+          }}
           value={email}
-          placeholder='Player Name or Email'
-          onPress={Keyboard.dismiss}
+          placeholder="friend@example.com"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoCorrect={false}
+          returnKeyType="send"
+          onSubmitEditing={handleSend}
         />
+        {emailError ? <Text style={local.error}>{emailError}</Text> : null}
+
         <Pressable
-          onPress={() => {
-            Keyboard.dismiss;
-            handleSendInvite;
-          }}
-          style={styles.button} //Placeholder, we can polish this later.
+          accessibilityRole="button"
+          onPress={handleSend}
+          disabled={sendInvite.isPending}
+          style={[styles.button, sendInvite.isPending && { opacity: 0.6 }]}
         >
-          <Text style={{ fontSize: 16 }}>Send Invite</Text>
+          <Text style={local.buttonText}>
+            {sendInvite.isPending ? "Sending…" : "Send Invite"}
+          </Text>
         </Pressable>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
+const local = StyleSheet.create({
+  subtitle: { marginTop: 8, fontSize: 15 },
+  sectionLabel: { marginTop: 8, fontSize: 15 },
+  centered: {
+    alignItems: "center",
+    paddingVertical: 32,
+    paddingHorizontal: 24,
+  },
+  emptyTitle: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: colors.text,
+    marginBottom: 8,
+  },
+  emptyText: {
+    fontSize: 14,
+    color: colors.muted,
+    textAlign: "center",
+    lineHeight: 22,
+  },
+  link: { color: ACCENT, fontWeight: "600", marginTop: 4 },
+  label: { fontWeight: "600", color: colors.text, marginBottom: 6 },
+  gameTitle: { fontSize: 16, fontWeight: "700", color: colors.text },
+  gameMeta: { fontSize: 14, color: colors.muted, marginTop: 2 },
+  option: {
+    borderWidth: 1,
+    borderColor: "#D0D5E2",
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 8,
+  },
+  optionSelected: { borderColor: ACCENT, borderWidth: 2 },
+  row: { flexDirection: "row", gap: 10, marginTop: 12 },
+  flex: { flex: 1, alignItems: "center" },
+  buttonText: { fontSize: 16, color: "#FFFFFF", fontWeight: "600" },
+  outlineButton: {
+    borderWidth: 1,
+    borderColor: ACCENT,
+    borderRadius: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+  },
+  outlineText: { fontSize: 16, color: ACCENT, fontWeight: "600" },
+  error: { color: "#C62828", marginTop: -4, marginBottom: 8 },
+});

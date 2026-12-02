@@ -8,14 +8,34 @@ create table public.games (
   event_date timestamptz not null,
   location text not null,
   capacity integer not null check (capacity > 0),
-  created_by text not null
+  created_by uuid not null references auth.users(id)
 );
 
 create table public.participants (
   game_id uuid not null references public.games(id) on delete cascade,
-  user_id text not null,
+  user_id uuid not null references auth.users(id)
   primary key (game_id, user_id)
 );
+
+create table public.profiles (
+  id uuid not null,
+  avatar_url text null,
+  bio text null,
+  username text null,
+  constraint profiles_pkey primary key (id),
+  constraint profiles_id_fkey foreign KEY (id) references auth.users (id) on delete CASCADE
+) TABLESPACE pg_default;
+
+create table public.messages (
+  id uuid not null default gen_random_uuid (),
+  sender_id uuid not null default auth.uid (),
+  receiver_id uuid not null,
+  content text not null,
+  created_at timestamp with time zone not null default now(),
+  constraint messages_pkey primary key (id),
+  constraint messages_receiver_id_fkey foreign KEY (receiver_id) references profiles (id),
+  constraint messages_sender_id_fkey foreign KEY (sender_id) references profiles (id)
+) TABLESPACE pg_default;
 
 grant select, insert, update, delete on public.games, public.participants to anon, authenticated;
 
@@ -45,3 +65,70 @@ $$;
 create trigger add_game_host
 after insert on public.games
 for each row execute function public.add_game_host();
+
+create table public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text not null unique,
+  avatar_url text,
+  bio text
+);
+
+create unique index if not exists profiles_username_lower_unique
+on public.profiles (lower(username));
+
+grant select, insert, update on public.profiles to authenticated;
+
+alter table public.profiles enable row level security;
+
+create policy "Anyone signed in can search profiles"
+on public.profiles for select to authenticated
+using (true);
+
+create policy "Users can create their own profile"
+on public.profiles for insert to authenticated
+with check (auth.uid() = id);
+
+create policy "Users can update their own profile"
+on public.profiles for update to authenticated
+using (auth.uid() = id)
+with check (auth.uid() = id);
+
+insert into storage.buckets (
+  id,
+  name,
+  public,
+  file_size_limit,
+  allowed_mime_types
+)
+values (
+  'avatars',
+  'avatars',
+  false,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp']
+);
+
+create policy "Authenticated users can view profile photos"
+on storage.objects for select to authenticated
+using (bucket_id = 'avatars');
+
+create policy "Users can upload their own profile photos"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'avatars'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+
+create policy "Users can update their own profile photos"
+on storage.objects for update to authenticated
+using (
+  bucket_id = 'avatars'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+
+create policy "Users can delete their own profile photos"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'avatars'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);

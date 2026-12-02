@@ -1,5 +1,5 @@
-import { colors, styles } from "@/components/universal";
 import { GameQueryState } from "@/components/GameQueryState";
+import { colors, styles } from "@/components/universal";
 import { formatGameDate, formatGameTime, type Game } from "@/data/games";
 import { useGames } from "@/hooks/useGames";
 import { useRouter } from "expo-router";
@@ -243,6 +243,9 @@ export default function Explore() {
             </View>
           )
         }
+        refreshing={gamesQuery.isRefetching}
+        onRefresh={() => void gamesQuery.refetch()}
+        contentInsetAdjustmentBehavior="automatic"
       />
     </View>
   );

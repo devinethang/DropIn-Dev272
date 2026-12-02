@@ -62,12 +62,40 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
+        name="messages"
+        options={{
+          title: "Messages",
+          tabBarIcon: () => (
+            <Image
+              source={require("../../../assets/images/paper-plane.png")}
+              style={{ width: 25, height: 25 }}
+              resizeMode="contain"
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
         name="invites"
         options={{
           title: "Invites",
           tabBarIcon: () => (
             <Image
               source={require("../../../assets/images/invite.png")}
+              style={{ width: 25, height: 25 }}
+              resizeMode="contain"
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: () => (
+            <Image
+              source={require("../../../assets/images/profile.png")}
               style={{ width: 25, height: 25 }}
               resizeMode="contain"
             />

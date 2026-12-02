@@ -20,6 +20,7 @@ test("selecting a game opens its details screen", async () => {
     data: PLACEHOLDER_GAMES,
     isLoading: false,
     isError: false,
+    isRefetching: false,
     refetch: jest.fn(),
   });
   await renderRouter(

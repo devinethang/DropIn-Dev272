@@ -1,5 +1,6 @@
 import { colors, styles } from "@/components/universal";
 import { getSupabase } from "@/lib/supabase";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
   ActivityIndicator,
@@ -16,6 +17,7 @@ import {
 
 export default function SignInScreen() {
   const supabase = getSupabase();
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -36,39 +38,6 @@ export default function SignInScreen() {
 
       if (error) {
         Alert.alert("Sign In Failed", error.message);
-        return;
-      }
-    } catch {
-      Alert.alert("Error", "Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleRegister = async () => {
-    if (!email.trim() || !password) {
-      Alert.alert("Missing Fields", "Please enter both email and password.");
-      return;
-    }
-
-    setLoading(true);
-
-    try {
-      const { data, error } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
-      });
-
-      if (error) {
-        Alert.alert("Registration Failed", error.message);
-        return;
-      }
-
-      if (!data.session) {
-        Alert.alert(
-          "Check Your Email",
-          "Please confirm your email address before signing in.",
-        );
         return;
       }
     } catch {
@@ -135,7 +104,7 @@ export default function SignInScreen() {
 
           <Pressable
             style={styles.RegisterButton}
-            onPress={handleRegister}
+            onPress={() => router.push("/register")}
             disabled={loading}
           >
             <Text style={styles.RegisterButtonText}>Register</Text>
