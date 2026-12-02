@@ -209,7 +209,7 @@ Implement functional authentication, remote game creation and retrieval, and gam
 | Sprint 3 QA: User profile and communication functionality (#61) | `MM-109` |
 | Update schema.sql to reflect Supabase tables (#66) | `devinethang` |
 | Update README (#67) | `devinethang` |
-| Pull-to-refresh functionality (#72) | `jordangatewood28` |
+| Pull-to-refresh functionality (#72) | `jordangatewood28`, `devinethang` |
 | Sprint 3 closeout (#79) | `MM-109` |
 
 **Sprint Goal**
