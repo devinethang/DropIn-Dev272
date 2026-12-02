@@ -60,8 +60,7 @@ export default function Index() {
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      // Replace with your data-fetching logic
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      await fetchItems();
     } finally {
       setRefreshing(false);
     }

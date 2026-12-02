@@ -58,7 +58,7 @@ export default function Explore() {
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      await fetchItems();
     } finally {
       setRefreshing(false);
     }

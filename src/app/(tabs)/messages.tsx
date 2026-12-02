@@ -1,11 +1,11 @@
 import { ChatUser, fetchDmList, searchUsers } from "@/api/messages";
 import { colors, styles } from "@/components/universal";
 import { useCurrentUserId } from "@/hooks/useCurrentUserId";
+import { getSupabase } from "@/lib/supabase";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { FlatList, Pressable, RefreshControl, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { getSupabase } from "@/lib/supabase";
 
 export default function Messages() {
   const router = useRouter();
@@ -16,15 +16,15 @@ export default function Messages() {
   const query = search.trim();
   const isSearching = query.length > 0;
 
-  const [data, setData] = useState<{ id: string; title: string }[]>([])
-  const setItems = (items: { id: string; title: string }[]) => {
+  const [data, setData] = useState<{ id: string; sender_id: string }[]>([])
+  const setItems = (items: { id: string; sender_id: string }[]) => {
     setData(items);
   };
 
   const fetchItems = async () => {
     const { data, error } = await getSupabase()
-      .from('games')
-      .select('id, title')
+      .from('messages')
+      .select('id, sender_id')
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -42,7 +42,7 @@ export default function Messages() {
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      await fetchItems();
     } finally {
       setRefreshing(false);
     }
