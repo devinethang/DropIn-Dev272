@@ -8,7 +8,6 @@ import {
   FlatList,
   Image,
   Pressable,
-  RefreshControl,
   ScrollView,
   Text,
   TextInput,
@@ -34,37 +33,37 @@ export default function Index() {
 
   const query = search.trim().toLowerCase();
 
-  const [data, setData] = useState<{ id: string; title: string }[]>([]);
+  const [, setData] = useState<{ id: string; title: string }[]>([]); //'data' was removed to fix a lint error
   const setItems = (items: { id: string; title: string }[]) => {
     setData(items);
   };
 
-  const fetchItems = async () => {
+  const fetchItems = useCallback(async () => {
     const { data, error } = await getSupabase()
       .from("games")
       .select("id, title")
       .order("event_date", { ascending: false });
 
     if (error) {
-      console.error("Error fetching items:", error.message);
+      console.error("Error fetching items:", error.message); // eslint-disable-line no-console
       return;
     }
 
     if (data) {
       setItems(data);
     }
-  };
+  }, []);
 
   const [refreshing, setRefreshing] = useState(false);
 
-  const onRefresh = useCallback(async () => {
+  const onRefresh = useCallback(() => {
     setRefreshing(true);
     try {
-      await fetchItems();
+      fetchItems();
     } finally {
       setRefreshing(false);
     }
-  }, []);
+  }, [fetchItems]);
 
   const filteredGames = (gamesQuery.data ?? []).filter((game) => {
     const matchesSport =
