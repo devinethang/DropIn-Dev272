@@ -106,11 +106,8 @@ Deno.serve(async (req) => {
     });
 
     if (!response.ok) {
+      // Keep the invite "pending" so the recipient still sees it in the app.
       console.error("Resend error", response.status, await response.text());
-      await admin
-        .from("invitations")
-        .update({ status: "failed" })
-        .eq("id", invitationId);
       return Response.json(
         { ok: false, error: "Email could not be sent" },
         { status: 502 },
