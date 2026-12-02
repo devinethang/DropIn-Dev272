@@ -3,7 +3,7 @@
 // Secret: npx supabase secrets set RESEND_API_KEY=re_...
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const FROM = "DropIn <onboarding@resend.dev>";
+const FROM = "DropIn <invites@mail.dropininvite.com>";
 const TIME_ZONE = "America/Los_Angeles";
 
 function escapeHtml(value: string): string {
@@ -106,11 +106,8 @@ Deno.serve(async (req) => {
     });
 
     if (!response.ok) {
+      // Keep the invite "pending" so the recipient still sees it in the app.
       console.error("Resend error", response.status, await response.text());
-      await admin
-        .from("invitations")
-        .update({ status: "failed" })
-        .eq("id", invitationId);
       return Response.json(
         { ok: false, error: "Email could not be sent" },
         { status: 502 },

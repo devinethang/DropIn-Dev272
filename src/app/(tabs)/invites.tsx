@@ -78,8 +78,15 @@ export default function Invites() {
     sendInvite.mutate(
       { gameId, email },
       {
-        onSuccess: () => {
-          Alert.alert("Invite sent", `We emailed ${email.trim()}.`);
+        onSuccess: ({ emailed }) => {
+          if (emailed) {
+            Alert.alert("Invite sent", `We emailed ${email.trim()}.`);
+          } else {
+            Alert.alert(
+              "Invite saved",
+              `${email.trim()} will see it on their Invites tab after signing in. The email couldn't be sent right now.`,
+            );
+          }
           setEmail("");
         },
         onError: (error) => Alert.alert("Couldn't send invite", error.message),
