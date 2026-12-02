@@ -40,7 +40,7 @@ export default function Explore() {
     const { data, error } = await getSupabase()
       .from('games')
       .select('id, title')
-      .order('created_at', { ascending: false });
+      .order('event_date', { ascending: false });
 
     if (error) {
       console.error('Error fetching items:', error.message);

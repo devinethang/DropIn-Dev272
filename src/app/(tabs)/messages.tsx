@@ -25,7 +25,6 @@ export default function Messages() {
     const { data, error } = await getSupabase()
       .from('messages')
       .select('id, sender_id')
-      .order('created_at', { ascending: false });
 
     if (error) {
       console.error('Error fetching items:', error.message);
