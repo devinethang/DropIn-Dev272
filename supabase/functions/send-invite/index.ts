@@ -3,7 +3,7 @@
 // Secret: npx supabase secrets set RESEND_API_KEY=re_...
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const FROM = "DropIn <onboarding@resend.dev>";
+const FROM = "DropIn <invites@mail.dropininvite.com>";
 const TIME_ZONE = "America/Los_Angeles";
 
 function escapeHtml(value: string): string {
