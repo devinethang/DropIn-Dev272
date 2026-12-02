@@ -1,9 +1,8 @@
-
 # Software Development Plan
 
-**Project:** Drop In  
-**Platform:** React Native with Expo  
-**Timeline:** 6 Weeks  
+**Project:** Drop In
+**Platform:** React Native with Expo
+**Timeline:** 6 Weeks
 **Team Members:** [devinethang](https://github.com/devinethang), [alexmorari7](https://github.com/alexmorari7), [jordangatewood28](https://github.com/jordangatewood28), [MM-109](https://github.com/MM-109)
 
 ---
@@ -58,7 +57,7 @@ To make it easier for people to connect through recreational sports by discoveri
 5. **Email Invitations:** Invite friends and family to participate in games using email addresses.
 6. **My Games:** View games created or joined by the user.
 7. **Real-Time Messaging:** Allow players to communicate through in-app messages.
-8. **User Profile:** Allow users to view their account information, upload and update profile photos, sign out, and delete their accounts.
+8. **User Profile:** Allow users to view and update their account information, upload and update profile photos, sign out, and delete their accounts.
 
 ---
 
@@ -183,6 +182,7 @@ Implement functional authentication, remote game creation and retrieval, and gam
 
 - Create a user profile screen and integrate it into the app navigation.
 - Display authenticated user account information.
+- Allow users to update their username and bio.
 - Implement profile photo upload and updates using Supabase Storage.
 - Implement Sign Out and Delete Account functionality.
 - Build upon the messaging structure established during Sprint 2.
@@ -195,71 +195,100 @@ Implement functional authentication, remote game creation and retrieval, and gam
 - Test user profile, real-time messaging, and email invitation functionality.
 - Perform regression testing and verify code quality checks.
 - Document bugs and verify fixes.
+- Resolve outstanding email invitation QA findings from Sprint 2.
+- Update `schema.sql` and README based on professor feedback.
+- Implement pull-to-refresh functionality.
 
 **Deliverables**
 
 | Deliverable | Owner |
 |---|---|
-| User profile and account management | `MM-109` |
-| Real-time in-app messaging | `jordangatewood28`, `alexmorari7` |
-| Email invitation functionality | `alexmorari7`, `devinethang` |
-| Sprint 3 QA: User profile and communication functionality | `MM-109`, `jordangatewood28` |
-| Sprint review and scope adjustments | `devinethang` |
+| User profile and account management (#58) | `MM-109` |
+| Real-time in-app messaging (#59) | `devinethang` |
+| Email invitation functionality (#60) | `alexmorari7`, `jordangatewood28` |
+| Sprint 3 QA: User profile and communication functionality (#61) | `MM-109` |
+| Update schema.sql to reflect Supabase tables (#66) | `devinethang` |
+| Update README (#67) | `devinethang` |
+| Pull-to-refresh functionality (#72) | `jordangatewood28` |
+| Sprint 3 closeout (#79) | `MM-109` |
 
 **Sprint Goal**
 
-Implement a functional user profile with profile photo, Sign Out, and Delete Account features while expanding the real-time messaging and email invitation structures established during Sprint 2.
+Implement a functional user profile with account management features while expanding the real-time messaging and email invitation structures established during Sprint 2.
 
-**Due Date:** December 01, 2026
+**Due Date:** December 1, 2026
 
 **Holiday Alert**
 
-Sprint 3 falls during Thanksgiving week. The team acknowledges that members may have limited availability due to holiday commitments. 
+Sprint 3 falls during Thanksgiving week. The team acknowledges that members may have limited availability due to holiday commitments.
 
-### Week 5: Integration and Feature Completion (Sprint 4)
+### Week 5: Final Testing, Polish, and Release (Sprint 4)
 
 **Planned Work**
 
-- Integrate remaining frontend and backend features.
-- Complete unfinished messaging and invitation functionality.
-- Complete the selected advanced feature.
-- Resolve integration issues.
-- Review accessibility and visual consistency.
-- Test complete user journeys, including authentication, game creation, participation, messaging, and invitations.
-- Conduct regression testing to ensure existing features continue working after integration.
-- Document bugs and verify fixes.
+**Final Application Testing and Quality Assurance (#75)**
+
+- Conduct User Acceptance Testing (UAT) for every user story on real phones.
+- Have at least three user stories tested by someone outside the team.
+- Document UAT results in `docs/uat.md`, including the user story, testing steps, expected result, actual result, and issue number where applicable.
+- Perform final regression testing on all existing application functionality.
+- Complete automated testing for validators, pure helpers, and application screens.
+- Ensure every screen has at least one happy-path test using a mocked API.
+- Document identified defects as GitHub issues using the Bug Report template.
+- Label bugs according to severity: `blocker`, `major`, or `minor`.
+- Resolve all blocker bugs and resolve or explicitly defer major bugs in Known Issues.
+- Add automated tests for at least two bugs fixed during the sprint.
+- Implement error boundaries on the root layout and screens that render remote data.
+- Verify that ESLint, Prettier, TypeScript, and Jest checks pass on both `develop` and `main`.
+- Record regression testing results in the Sprint 4 closeout document.
+- Merge `develop` into `main` through a reviewed pull request.
+- Tag the final application commit `v1.0.0`.
+
+**Finalize UI and Application Polish (#76)**
+
+- Review and improve UI consistency across all screens.
+- Review application usability, accessibility, and responsive layouts.
+- Verify loading, empty, success, and error states across the application.
+- Ensure buttons and user interactions provide appropriate feedback.
+- Review the application icon and splash screen.
+- Ensure dark mode is handled consistently.
+- Remove unnecessary debug logs.
+- Resolve identified UI inconsistencies without introducing new application features.
+
+**Finalize README and Project Documentation (#77)**
+
+- Update the README to reflect the completed application.
+- Include the application name and description.
+- Include screenshots or a GIF demonstrating the application.
+- Document application setup instructions, including dependencies, backend configuration, and environment variables.
+- Verify setup instructions using a clean clone.
+- Update team members and responsibilities where applicable.
+- Document known issues with their corresponding GitHub issue numbers.
+- Review the Software Development Plan and supporting project documentation.
+
+**Prepare Final Presentation and Demo (#78)**
+
+- Prepare the final presentation slides.
+- Establish the application demonstration path.
+- Coordinate presentation responsibilities among team members.
+- Rehearse the final presentation and application demonstration.
+- Record a 60–90 second backup demonstration video.
+- Include the backup demonstration video in `docs/` or provide a link in the README.
 
 **Deliverables**
 
 | Deliverable | Owner |
 |---|---|
-| Integrated application | Team |
-| Remaining feature completion | Assigned during sprint planning |
-| Advanced feature | Assigned during sprint planning |
-| UI/UX refinements | `devinethang`, `alexmorari7`, `jordangatewood28`, `MM-109` |
-| Sprint 4 QA: Integrated application and regression testing | `MM-109`, `jordangatewood28` |
+| Final application testing and quality assurance (#75) | Entire team |
+| Finalize UI and application polish (#76) | Entire team |
+| Finalize README and project documentation (#77) | `devinethang`, `MM-109` |
+| Prepare final presentation and demo (#78) | Entire team |
 
-### Week 6: Polish and Presentation
+**Sprint Goal**
 
-**Planned Work**
+Finalize the feature-complete Drop In application through comprehensive testing, bug resolution, UI improvements, project documentation, and presentation preparation. Ensure that the application is stable, accessible, and ready for the final release. No new application features will be introduced during Sprint 4.
 
-- Fix outstanding bugs.
-- Improve usability and accessibility.
-- Verify all required functionality.
-- Run linting, formatting, TypeScript checks, and automated tests.
-- Complete final regression testing.
-- Complete project documentation.
-- Prepare and rehearse the final demonstration.
-
-**Deliverables**
-
-| Deliverable | Owner |
-|---|---|
-| Functional proof-of-concept application | Team |
-| Final QA: Application testing and quality checks | `MM-109`, `jordangatewood28` |
-| Final testing report | `MM-109`, `jordangatewood28` |
-| Updated README and documentation | Team |
-| Final presentation and demonstration | Team |
+**Due Date:** December 8, 2026
 
 ---
 
@@ -272,12 +301,12 @@ Sprint 3 falls during Thanksgiving week. The team acknowledges that members may 
 | Game creation works | Valid submissions are saved to Supabase; invalid submissions display errors | `alexmorari7` |
 | Game data integration works | Games are retrieved from Supabase and displayed correctly | `alexmorari7` |
 | Game participation works | Joining or leaving a game updates participation records | `devinethang` |
-| User profile works | Users can view their account information, upload and update profile photos, sign out, and delete their accounts | `MM-109` |
-| Email invitations work | Users can invite friends and family through email with the correct game information | `alexmorari7`, `devinethang` |
-| Real-time messaging works | Players can send and receive messages with updates appearing in real time | `jordangatewood28`, `alexmorari7` |
-| Application quality | Automated tests and required quality checks pass | `MM-109`, `jordangatewood28` |
+| User profile works | Users can view and update their account information, upload and update profile photos, sign out, and delete their accounts | `MM-109` |
+| Email invitations work | Users can invite friends and family through email with the correct game information | `alexmorari7`, `jordangatewood28` |
+| Real-time messaging works | Players can send and receive messages with updates appearing in real time | `devinethang` |
+| Application quality | Automated tests and required quality checks pass | Entire team |
 | Sprint QA coverage | Each sprint includes a dedicated QA issue, documented results, and verification of completed functionality | `MM-109`, `jordangatewood28` |
-| User experience | Screens follow agreed wireframes and provide clear feedback | `devinethang`, `alexmorari7` |
+| User experience | Screens follow consistent styling and provide clear feedback | Entire team |
 
 QA testing and UI consistency will take place throughout development rather than only during the final sprint. Each sprint will include a dedicated QA issue to verify completed features, document bugs, and retest fixes. Features that remain incomplete will be documented and carried forward rather than marked as successfully tested.
 
