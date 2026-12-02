@@ -114,6 +114,9 @@ export default function MyGamesScreen() {
               />
             )
           }
+          refreshing={gamesQuery.isRefetching}
+          onRefresh={() => void gamesQuery.refetch()}
+          contentInsetAdjustmentBehavior="automatic"
         />
       </View>
     </SafeAreaView>

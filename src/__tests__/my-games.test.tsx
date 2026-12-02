@@ -30,6 +30,7 @@ beforeEach(() => {
     data: PLACEHOLDER_GAMES,
     isLoading: false,
     isError: false,
+    isRefetching: false,
     refetch: jest.fn(),
   });
 });
@@ -80,6 +81,7 @@ describe("My Games screen", () => {
       data: [],
       isLoading: false,
       isError: false,
+      isRefetching: false,
       refetch: jest.fn(),
     });
     await render(<MyGamesScreen />);

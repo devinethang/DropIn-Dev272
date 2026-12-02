@@ -11,6 +11,7 @@ beforeEach(() => {
     data: PLACEHOLDER_GAMES,
     isLoading: false,
     isError: false,
+    isRefetching: false,
     refetch: jest.fn(),
   });
 });
@@ -30,6 +31,7 @@ test("home shows loading and failure states instead of an empty list", async () 
     data: undefined,
     isLoading: true,
     isError: false,
+    isRefetching: false,
     refetch: jest.fn(),
   });
   const { rerender } = await render(<Index />);
@@ -39,6 +41,7 @@ test("home shows loading and failure states instead of an empty list", async () 
     data: undefined,
     isLoading: false,
     isError: true,
+    isRefetching: false,
     refetch: jest.fn(),
   });
   await rerender(<Index />);

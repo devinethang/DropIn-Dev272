@@ -2,7 +2,7 @@ import { ChatUser, fetchDmList, searchUsers } from "@/api/messages";
 import { colors, styles } from "@/components/universal";
 import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FlatList, Pressable, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -14,14 +14,26 @@ export default function Messages() {
 
   const query = search.trim();
   const isSearching = query.length > 0;
+  const [refreshing, setRefreshing] = useState(false);
+
+  const fetchUsers = useCallback((): Promise<ChatUser[]> => {
+    if (!userId) return Promise.resolve([]);
+    return isSearching ? searchUsers(query, userId) : fetchDmList(userId);
+  }, [query, isSearching, userId]);
 
   useEffect(() => {
-    if (!userId) return;
-    const load: Promise<ChatUser[]> = isSearching
-      ? searchUsers(query, userId)
-      : fetchDmList(userId);
-    load.then(setUsers).catch(() => {});
-  }, [query, isSearching, userId]);
+    fetchUsers()
+      .then(setUsers)
+      .catch(() => {});
+  }, [fetchUsers]);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await fetchUsers()
+      .then(setUsers)
+      .catch(() => {});
+    setRefreshing(false);
+  }, [fetchUsers]);
 
   const renderItem = ({ item }: { item: ChatUser }) => {
     const name = item.username ?? "Unknown user";
@@ -167,6 +179,9 @@ export default function Messages() {
               </Text>
             </View>
           }
+          refreshing={refreshing}
+          onRefresh={onRefresh}
+          contentInsetAdjustmentBehavior="automatic"
         />
       </View>
     </SafeAreaView>
