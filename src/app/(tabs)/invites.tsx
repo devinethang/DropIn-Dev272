@@ -15,6 +15,7 @@ import {
   Alert,
   Keyboard,
   Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
@@ -37,7 +38,11 @@ function formatWhen(isoDate: string): string {
 export default function Invites() {
   const router = useRouter();
   const userId = useCurrentUserId();
-  const { data: games = [] } = useGames();
+  const {
+    data: games = [],
+    refetch: refetchGames,
+    isRefetching: gamesRefetching,
+  } = useGames();
   const received = useReceivedInvites();
   const sendInvite = useSendInvite();
   const acceptInvite = useAcceptInvite();
@@ -98,12 +103,19 @@ export default function Invites() {
 
   const answering = acceptInvite.isPending || declineInvite.isPending;
   const invites = received.data ?? [];
+  const refreshing = received.isRefetching || gamesRefetching;
+  const onRefresh = () => {
+    void Promise.all([received.refetch(), refetchGames()]);
+  };
 
   return (
     <ScrollView
       style={styles.container}
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ paddingBottom: 40 }}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }
     >
       <View style={{ marginTop: 55, marginBottom: 20 }}>
         <Text style={styles.title} accessibilityRole="header">
