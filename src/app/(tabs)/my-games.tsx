@@ -7,7 +7,7 @@ import {
   Pressable,
   StyleSheet,
   Text,
-  View
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { EmptyState } from "../../components/EmptyState";
@@ -37,19 +37,19 @@ export default function MyGamesScreen() {
   const [tab, setTab] = useState<Tab>("joined");
   const userId = useCurrentUserId();
 
-  const [data, setData] = useState<{ id: string; title: string }[]>([])
+  const [data, setData] = useState<{ id: string; title: string }[]>([]);
   const setItems = (items: { id: string; title: string }[]) => {
     setData(items);
   };
 
   const fetchItems = async () => {
     const { data, error } = await getSupabase()
-      .from('games')
-      .select('id, title')
-      .order('event_date', { ascending: false });
+      .from("games")
+      .select("id, title")
+      .order("event_date", { ascending: false });
 
     if (error) {
-      console.error('Error fetching items:', error.message);
+      console.error("Error fetching items:", error.message);
       return;
     }
 

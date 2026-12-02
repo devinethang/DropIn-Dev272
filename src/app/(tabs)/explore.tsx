@@ -11,7 +11,7 @@ import {
   ScrollView,
   Text,
   TextInput,
-  View
+  View,
 } from "react-native";
 
 const sports = [
@@ -31,19 +31,19 @@ export default function Explore() {
 
   const query = search.trim().toLowerCase();
 
-  const [data, setData] = useState<{ id: string; title: string }[]>([])
+  const [data, setData] = useState<{ id: string; title: string }[]>([]);
   const setItems = (items: { id: string; title: string }[]) => {
     setData(items);
   };
 
   const fetchItems = async () => {
     const { data, error } = await getSupabase()
-      .from('games')
-      .select('id, title')
-      .order('event_date', { ascending: false });
+      .from("games")
+      .select("id, title")
+      .order("event_date", { ascending: false });
 
     if (error) {
-      console.error('Error fetching items:', error.message);
+      console.error("Error fetching items:", error.message);
       return;
     }
 
@@ -51,7 +51,6 @@ export default function Explore() {
       setItems(data);
     }
   };
-
 
   const [refreshing, setRefreshing] = useState(false);
 

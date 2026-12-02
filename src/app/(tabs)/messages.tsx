@@ -1,7 +1,6 @@
 import { ChatUser, fetchDmList, searchUsers } from "@/api/messages";
 import { colors, styles } from "@/components/universal";
 import { useCurrentUserId } from "@/hooks/useCurrentUserId";
-import { getSupabase } from "@/lib/supabase";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { FlatList, Pressable, Text, TextInput, View } from "react-native";
@@ -15,45 +14,26 @@ export default function Messages() {
 
   const query = search.trim();
   const isSearching = query.length > 0;
-
-  const [data, setData] = useState<{ id: string; sender_id: string }[]>([])
-  const setItems = (items: { id: string; sender_id: string }[]) => {
-    setData(items);
-  };
-
-  const fetchItems = async () => {
-    const { data, error } = await getSupabase()
-      .from('messages')
-      .select('id, sender_id')
-
-    if (error) {
-      console.error('Error fetching items:', error.message);
-      return;
-    }
-
-    if (data) {
-      setItems(data);
-    }
-  };
-
   const [refreshing, setRefreshing] = useState(false);
+
+  const fetchUsers = useCallback((): Promise<ChatUser[]> => {
+    if (!userId) return Promise.resolve([]);
+    return isSearching ? searchUsers(query, userId) : fetchDmList(userId);
+  }, [query, isSearching, userId]);
+
+  useEffect(() => {
+    fetchUsers()
+      .then(setUsers)
+      .catch(() => {});
+  }, [fetchUsers]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    try {
-      await fetchItems();
-    } finally {
-      setRefreshing(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!userId) return;
-    const load: Promise<ChatUser[]> = isSearching
-      ? searchUsers(query, userId)
-      : fetchDmList(userId);
-    load.then(setUsers).catch(() => {});
-  }, [query, isSearching, userId]);
+    await fetchUsers()
+      .then(setUsers)
+      .catch(() => {});
+    setRefreshing(false);
+  }, [fetchUsers]);
 
   const renderItem = ({ item }: { item: ChatUser }) => {
     const name = item.username ?? "Unknown user";
