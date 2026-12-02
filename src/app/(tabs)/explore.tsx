@@ -2,9 +2,8 @@ import { GameQueryState } from "@/components/GameQueryState";
 import { colors, styles } from "@/components/universal";
 import { formatGameDate, formatGameTime, type Game } from "@/data/games";
 import { useGames } from "@/hooks/useGames";
-import { getSupabase } from "@/lib/supabase";
 import { useRouter } from "expo-router";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import {
   FlatList,
   Pressable,
@@ -30,38 +29,6 @@ export default function Explore() {
   const gamesQuery = useGames();
 
   const query = search.trim().toLowerCase();
-
-  const [, setData] = useState<{ id: string; title: string }[]>([]); //'data' was removed to fix a lint error
-  const setItems = (items: { id: string; title: string }[]) => {
-    setData(items);
-  };
-
-  const fetchItems = useCallback(async () => {
-    const { data, error } = await getSupabase()
-      .from("games")
-      .select("id, title")
-      .order("event_date", { ascending: false });
-
-    if (error) {
-      console.error("Error fetching items:", error.message); // eslint-disable-line no-console
-      return;
-    }
-
-    if (data) {
-      setItems(data);
-    }
-  }, []);
-
-  const [refreshing, setRefreshing] = useState(false);
-
-  const onRefresh = useCallback(() => {
-    setRefreshing(true);
-    try {
-      fetchItems();
-    } finally {
-      setRefreshing(false);
-    }
-  }, [fetchItems]);
 
   const filteredGames = (gamesQuery.data ?? []).filter((game) => {
     const matchesSport =
@@ -276,8 +243,8 @@ export default function Explore() {
             </View>
           )
         }
-        refreshing={refreshing}
-        onRefresh={onRefresh}
+        refreshing={gamesQuery.isRefetching}
+        onRefresh={() => void gamesQuery.refetch()}
         contentInsetAdjustmentBehavior="automatic"
       />
     </View>
