@@ -1,6 +1,5 @@
-import { getSupabase } from "@/lib/supabase";
 import { useRouter } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Alert,
   FlatList,
@@ -36,38 +35,6 @@ export default function MyGamesScreen() {
   const cancel = useCancelGame();
   const [tab, setTab] = useState<Tab>("joined");
   const userId = useCurrentUserId();
-
-  const [, setData] = useState<{ id: string; title: string }[]>([]); //'data' was removed to fix a lint error
-  const setItems = (items: { id: string; title: string }[]) => {
-    setData(items);
-  };
-
-  const fetchItems = useCallback(async () => {
-    const { data, error } = await getSupabase()
-      .from("games")
-      .select("id, title")
-      .order("event_date", { ascending: false });
-
-    if (error) {
-      console.error("Error fetching items:", error.message); // eslint-disable-line no-console
-      return;
-    }
-
-    if (data) {
-      setItems(data);
-    }
-  }, []);
-
-  const [refreshing, setRefreshing] = useState(false);
-
-  const onRefresh = useCallback(() => {
-    setRefreshing(true);
-    try {
-      fetchItems();
-    } finally {
-      setRefreshing(false);
-    }
-  }, [fetchItems]);
 
   const visible = useMemo(() => {
     const games = gamesQuery.data ?? [];
@@ -147,8 +114,8 @@ export default function MyGamesScreen() {
               />
             )
           }
-          refreshing={refreshing}
-          onRefresh={onRefresh}
+          refreshing={gamesQuery.isRefetching}
+          onRefresh={() => void gamesQuery.refetch()}
           contentInsetAdjustmentBehavior="automatic"
         />
       </View>
