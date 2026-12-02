@@ -1,13 +1,13 @@
+import { getSupabase } from "@/lib/supabase";
 import { useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import {
   Alert,
   FlatList,
   Pressable,
-  RefreshControl,
   StyleSheet,
   Text,
-  View,
+  View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { EmptyState } from "../../components/EmptyState";
@@ -36,6 +36,27 @@ export default function MyGamesScreen() {
   const cancel = useCancelGame();
   const [tab, setTab] = useState<Tab>("joined");
   const userId = useCurrentUserId();
+
+  const [data, setData] = useState<{ id: string; title: string }[]>([])
+  const setItems = (items: { id: string; title: string }[]) => {
+    setData(items);
+  };
+
+  const fetchItems = async () => {
+    const { data, error } = await getSupabase()
+      .from('games')
+      .select('id, title')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Error fetching items:', error.message);
+      return;
+    }
+
+    if (data) {
+      setItems(data);
+    }
+  };
 
   const [refreshing, setRefreshing] = useState(false);
 
@@ -127,7 +148,9 @@ export default function MyGamesScreen() {
               />
             )
           }
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
+          refreshing={refreshing}
+          onRefresh={onRefresh}
+          contentInsetAdjustmentBehavior="automatic"
         />
       </View>
     </SafeAreaView>

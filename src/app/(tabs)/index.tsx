@@ -14,6 +14,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { getSupabase } from "@/lib/supabase";
 
 const sports = [
   "All",
@@ -32,6 +33,27 @@ export default function Index() {
   const gamesQuery = useGames();
 
   const query = search.trim().toLowerCase();
+
+  const [data, setData] = useState<{ id: string; title: string }[]>([])
+  const setItems = (items: { id: string; title: string }[]) => {
+    setData(items);
+  };
+  
+  const fetchItems = async () => {
+    const { data, error } = await getSupabase()
+      .from('games')
+      .select('id, title')
+      .order('created_at', { ascending: false });
+  
+    if (error) {
+      console.error('Error fetching items:', error.message);
+      return;
+    }
+
+    if (data) {
+      setItems(data);
+    }
+  };
 
   const [refreshing, setRefreshing] = useState(false);
 
@@ -366,7 +388,9 @@ export default function Index() {
             </View>
           )
         }
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
+        contentInsetAdjustmentBehavior="automatic"
       />
     </View>
   );

@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { FlatList, Pressable, RefreshControl, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { getSupabase } from "@/lib/supabase";
 
 export default function Messages() {
   const router = useRouter();
@@ -15,12 +16,32 @@ export default function Messages() {
   const query = search.trim();
   const isSearching = query.length > 0;
 
+  const [data, setData] = useState<{ id: string; title: string }[]>([])
+  const setItems = (items: { id: string; title: string }[]) => {
+    setData(items);
+  };
+
+  const fetchItems = async () => {
+    const { data, error } = await getSupabase()
+      .from('games')
+      .select('id, title')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Error fetching items:', error.message);
+      return;
+    }
+
+    if (data) {
+      setItems(data);
+    }
+  };
+
   const [refreshing, setRefreshing] = useState(false);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      // Replace with your data-fetching logic
       await new Promise(resolve => setTimeout(resolve, 2000));
     } finally {
       setRefreshing(false);
@@ -179,7 +200,9 @@ export default function Messages() {
               </Text>
             </View>
           }
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
+          refreshing={refreshing}
+          onRefresh={onRefresh}
+          contentInsetAdjustmentBehavior="automatic"
         />
       </View>
     </SafeAreaView>

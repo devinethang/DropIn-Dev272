@@ -1,17 +1,17 @@
-import { colors, styles } from "@/components/universal";
 import { GameQueryState } from "@/components/GameQueryState";
+import { colors, styles } from "@/components/universal";
 import { formatGameDate, formatGameTime, type Game } from "@/data/games";
 import { useGames } from "@/hooks/useGames";
+import { getSupabase } from "@/lib/supabase";
 import { useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import {
   FlatList,
   Pressable,
-  RefreshControl,
   ScrollView,
   Text,
   TextInput,
-  View,
+  View
 } from "react-native";
 
 const sports = [
@@ -31,12 +31,33 @@ export default function Explore() {
 
   const query = search.trim().toLowerCase();
 
+  const [data, setData] = useState<{ id: string; title: string }[]>([])
+  const setItems = (items: { id: string; title: string }[]) => {
+    setData(items);
+  };
+
+  const fetchItems = async () => {
+    const { data, error } = await getSupabase()
+      .from('games')
+      .select('id, title')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Error fetching items:', error.message);
+      return;
+    }
+
+    if (data) {
+      setItems(data);
+    }
+  };
+
+
   const [refreshing, setRefreshing] = useState(false);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      // Replace with your data-fetching logic
       await new Promise(resolve => setTimeout(resolve, 2000));
     } finally {
       setRefreshing(false);
@@ -256,7 +277,9 @@ export default function Explore() {
             </View>
           )
         }
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
+        contentInsetAdjustmentBehavior="automatic"
       />
     </View>
   );
