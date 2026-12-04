@@ -101,26 +101,11 @@ export default function Explore() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{
+          paddingTop: 16,
           paddingBottom: 24,
         }}
         ListHeaderComponent={
           <View>
-            <View style={{ marginTop: 55, marginBottom: 22 }}>
-              <Text style={styles.title}>Explore Games</Text>
-
-              <Text
-                style={[
-                  styles.cardSub,
-                  {
-                    marginTop: 8,
-                    fontSize: 15,
-                  },
-                ]}
-              >
-                Find a game happening in your community.
-              </Text>
-            </View>
-
             <View
               style={{
                 flexDirection: "row",
