@@ -438,9 +438,7 @@ export default function ProfileScreen() {
       contentContainerStyle={styles.ProfileContainer}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.title}>Profile</Text>
-
-      <View style={styles.ProfileHeader}>
+      <View style={[styles.ProfileHeader, { marginTop: 24 }]}>
         <Image
           source={
             avatarUrl
@@ -467,9 +465,18 @@ export default function ProfileScreen() {
         <Text style={styles.cardSub}>{email}</Text>
       </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>About Me</Text>
+      <Text
+        style={{
+          fontSize: 16,
+          fontWeight: "600",
+          color: colors.primary,
+          marginBottom: 12,
+        }}
+      >
+        About Me
+      </Text>
 
+      <View style={styles.card}>
         {editing ? (
           <>
             <Text style={styles.LoginLabel}>Username</Text>
@@ -530,7 +537,17 @@ export default function ProfileScreen() {
         )}
       </View>
 
-      <Text style={styles.label}>Account</Text>
+      <Text
+        style={{
+          fontSize: 16,
+          fontWeight: "600",
+          color: colors.primary,
+          marginTop: 8,
+          marginBottom: 12,
+        }}
+      >
+        Account
+      </Text>
 
       <View style={styles.card}>
         <Pressable
@@ -549,8 +566,8 @@ export default function ProfileScreen() {
           onPress={handleDeleteAccount}
           disabled={uploading || saving}
         >
-          <Text style={styles.ProfileDeleteText}>Delete Account</Text>
-          <Text style={styles.ProfileDeleteArrow}>›</Text>
+          <Text style={styles.ProfileAccountText}>Delete Account</Text>
+          <Text style={styles.ProfileAccountText}>›</Text>
         </Pressable>
       </View>
     </ScrollView>

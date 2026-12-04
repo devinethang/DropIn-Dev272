@@ -91,7 +91,13 @@ export default function SignInScreen() {
           />
 
           <Pressable
-            style={styles.LoginButton}
+            style={[
+              styles.LoginButton,
+              {
+                borderWidth: 1,
+                borderColor: colors.primary,
+              },
+            ]}
             onPress={handleSignIn}
             disabled={loading}
           >
@@ -103,11 +109,20 @@ export default function SignInScreen() {
           </Pressable>
 
           <Pressable
-            style={styles.RegisterButton}
+            style={[
+              styles.LoginButton,
+              {
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: colors.primary,
+              },
+            ]}
             onPress={() => router.push("/register")}
             disabled={loading}
           >
-            <Text style={styles.RegisterButtonText}>Register</Text>
+            <Text style={[styles.buttonText, { color: colors.primary }]}>
+              Register
+            </Text>
           </Pressable>
         </View>
       </ScrollView>
