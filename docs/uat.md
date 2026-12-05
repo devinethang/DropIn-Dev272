@@ -33,7 +33,7 @@ However, the tester noticed that when multiple games are displayed on the Invite
 
 - Issue: Keyboard obstruction on the Invites screen.
 - Related user story: UAT-06
-- Severity: minor
+- Severity: major
 - Device: iPhone
 - Expected behavior: The email input field remains visible while typing.
 - Actual behavior: The keyboard covers the email input field when multiple games are displayed.
