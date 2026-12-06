@@ -40,7 +40,8 @@ describe("My Games screen", () => {
   it("shows joined games by default", async () => {
     await render(<MyGamesScreen />);
 
-    expect(screen.getByText("My Games")).toBeTruthy();
+    expect(screen.getByText("Joined")).toBeTruthy();
+    expect(screen.getByText("Hosting")).toBeTruthy();
     expect(screen.getByText("Sunday pickup soccer")).toBeTruthy();
     expect(screen.getByText("Basketball 3v3")).toBeTruthy();
     expect(screen.queryByText("Morning soccer")).toBeNull();

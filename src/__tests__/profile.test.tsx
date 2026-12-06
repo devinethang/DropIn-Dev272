@@ -99,7 +99,8 @@ test("profile screen displays user information", async () => {
   await renderProfile();
 
   expect(await screen.findByText("Tester")).toBeOnTheScreen();
-  expect(screen.getByText("Profile")).toBeOnTheScreen();
+  expect(screen.getByText("About Me")).toBeOnTheScreen();
+  expect(screen.getByText("Account")).toBeOnTheScreen();
   expect(screen.getByText("tester@example.com")).toBeOnTheScreen();
   expect(screen.getByText("Ready to play.")).toBeOnTheScreen();
   expect(screen.getByText("Edit Profile")).toBeOnTheScreen();

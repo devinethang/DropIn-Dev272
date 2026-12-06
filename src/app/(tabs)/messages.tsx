@@ -104,11 +104,12 @@ export default function Messages() {
           keyExtractor={(item) => item.id}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingBottom: 24 }}
+          contentContainerStyle={{
+            paddingTop: 20,
+            paddingBottom: 24,
+          }}
           ListHeaderComponent={
             <View>
-              <Text style={[styles.title, { marginBottom: 18 }]}>Messages</Text>
-
               <View
                 style={{
                   flexDirection: "row",
@@ -151,10 +152,11 @@ export default function Messages() {
               </View>
 
               <Text
+                accessibilityRole="header"
                 style={{
-                  fontSize: 20,
-                  fontWeight: "700",
-                  color: colors.text,
+                  fontSize: 16,
+                  fontWeight: "600",
+                  color: colors.primary,
                   marginBottom: 12,
                 }}
               >

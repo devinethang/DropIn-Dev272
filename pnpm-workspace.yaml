@@ -12,3 +12,4 @@
 # Docs: https://pnpm.io/settings/build
 allowBuilds:
   unrs-resolver: false
+nodeLinker: hoisted

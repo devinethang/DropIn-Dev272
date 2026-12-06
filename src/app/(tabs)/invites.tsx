@@ -119,22 +119,18 @@ export default function Invites() {
     <ScrollView
       style={styles.container}
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ paddingBottom: 40 }}
+      contentContainerStyle={{
+        paddingTop: 20,
+        paddingBottom: 40,
+      }}
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }
+      contentInsetAdjustmentBehavior="automatic"
     >
-      <View style={{ marginTop: 55, marginBottom: 20 }}>
-        <Text style={styles.title} accessibilityRole="header">
-          Invites
-        </Text>
-        <Text style={[styles.cardSub, local.subtitle]}>
-          Stay connected with your community.
-        </Text>
-      </View>
-
-      {/* Received invites */}
-      <Text style={[styles.cardSub, local.sectionLabel]}>Received invites</Text>
+      <Text style={local.sectionLabel} accessibilityRole="header">
+        Received Invites
+      </Text>
 
       {received.isLoading ? (
         <View style={[styles.card, local.centered]}>
@@ -202,8 +198,13 @@ export default function Invites() {
         ))
       )}
 
-      {/* Send an invite */}
-      <Text style={[styles.cardSub, local.sectionLabel]}>Invite a player</Text>
+      <Text
+        style={[local.sectionLabel, { marginTop: 18 }]}
+        accessibilityRole="header"
+      >
+        Invite a Player
+      </Text>
+
       <View style={styles.card}>
         <Text style={local.label}>Game</Text>
         {myGames.length === 0 ? (
@@ -239,6 +240,7 @@ export default function Invites() {
           }}
           value={email}
           placeholder="friend@example.com"
+          placeholderTextColor={colors.muted}
           keyboardType="email-address"
           autoCapitalize="none"
           autoCorrect={false}
@@ -263,8 +265,12 @@ export default function Invites() {
 }
 
 const local = StyleSheet.create({
-  subtitle: { marginTop: 8, fontSize: 15 },
-  sectionLabel: { marginTop: 8, fontSize: 15 },
+  sectionLabel: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: colors.primary,
+    marginBottom: 12,
+  },
   centered: {
     alignItems: "center",
     paddingVertical: 32,

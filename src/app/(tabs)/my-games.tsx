@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { EmptyState } from "../../components/EmptyState";
 import { GameCard } from "../../components/GameCard";
 import { GameQueryState } from "../../components/GameQueryState";
+import { colors } from "../../components/universal";
 import { getHostedGames, getJoinedGames } from "../../data/games";
 import { useCurrentUserId } from "../../hooks/useCurrentUserId";
 import { useCancelGame, useGames } from "../../hooks/useGames";
@@ -58,12 +59,6 @@ export default function MyGamesScreen() {
   return (
     <SafeAreaView style={styles.screen} edges={["top"]}>
       <View style={styles.content}>
-        <View style={styles.header}>
-          <Text style={styles.title} accessibilityRole="header">
-            My Games
-          </Text>
-        </View>
-
         <View style={styles.tabs} accessibilityRole="tablist">
           {TABS.map(({ key, label }) => {
             const selected = tab === key;
@@ -123,24 +118,23 @@ export default function MyGamesScreen() {
   );
 }
 
-const INK = "#1F1F1F";
-const MUTED = "#5E5E5E";
-
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#FFFFFF" },
-  // Caps the width on tablets and keeps it centered; full width on phones.
-  content: { flex: 1, width: "100%", maxWidth: 600, alignSelf: "center" },
-  header: {
-    paddingHorizontal: 20,
-    paddingTop: 24,
-    paddingBottom: 12,
+  screen: {
+    flex: 1,
+    backgroundColor: colors.bg,
   },
-  title: { fontSize: 26, fontWeight: "700", color: INK },
+  content: {
+    flex: 1,
+    width: "100%",
+    maxWidth: 600,
+    alignSelf: "center",
+    paddingTop: 16,
+  },
   tabs: {
     flexDirection: "row",
     marginHorizontal: 20,
     borderBottomWidth: 1.5,
-    borderBottomColor: "#BDBDBD",
+    borderBottomColor: colors.border,
   },
   tab: {
     flex: 1,
@@ -150,8 +144,20 @@ const styles = StyleSheet.create({
     borderBottomWidth: 3,
     borderBottomColor: "transparent",
   },
-  tabSelected: { borderBottomColor: INK },
-  tabText: { fontSize: 15, color: MUTED },
-  tabTextSelected: { fontWeight: "700", color: INK },
-  list: { flexGrow: 1, gap: 12, padding: 20 },
+  tabSelected: {
+    borderBottomColor: colors.primary,
+  },
+  tabText: {
+    fontSize: 15,
+    color: colors.muted,
+  },
+  tabTextSelected: {
+    fontWeight: "700",
+    color: colors.primary,
+  },
+  list: {
+    flexGrow: 1,
+    gap: 12,
+    padding: 20,
+  },
 });
