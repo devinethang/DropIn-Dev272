@@ -9,7 +9,7 @@ import {
 } from "@/hooks/useInvitations";
 import { isValidEmail } from "@/lib/validateEmail";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -48,6 +48,8 @@ export default function Invites() {
   const acceptInvite = useAcceptInvite();
   const declineInvite = useDeclineInvite();
 
+  // Used to keep the email field above the keyboard (#88).
+  const scrollRef = useRef<ScrollView>(null);
   const [gameId, setGameId] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -117,8 +119,12 @@ export default function Invites() {
 
   return (
     <ScrollView
+      ref={scrollRef}
+      testID="invites-scroll"
       style={styles.container}
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="interactive"
+      automaticallyAdjustKeyboardInsets
       contentContainerStyle={{
         paddingTop: 20,
         paddingBottom: 40,
@@ -246,6 +252,12 @@ export default function Invites() {
           autoCorrect={false}
           returnKeyType="send"
           onSubmitEditing={handleSend}
+          onFocus={() => {
+            // Wait for the keyboard to open, then scroll the field into view.
+            setTimeout(() => {
+              scrollRef.current?.scrollToEnd({ animated: true });
+            }, 300);
+          }}
         />
         {emailError ? <Text style={local.error}>{emailError}</Text> : null}
 
