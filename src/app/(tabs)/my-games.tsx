@@ -12,7 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { EmptyState } from "../../components/EmptyState";
 import { GameCard } from "../../components/GameCard";
 import { GameQueryState } from "../../components/GameQueryState";
-import { colors } from "../../components/universal";
+import { colors, themedStyles } from "../../components/universal";
 import { getHostedGames, getJoinedGames } from "../../data/games";
 import { useCurrentUserId } from "../../hooks/useCurrentUserId";
 import { useCancelGame, useGames } from "../../hooks/useGames";
@@ -118,46 +118,48 @@ export default function MyGamesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.bg,
-  },
-  content: {
-    flex: 1,
-    width: "100%",
-    maxWidth: 600,
-    alignSelf: "center",
-    paddingTop: 16,
-  },
-  tabs: {
-    flexDirection: "row",
-    marginHorizontal: 20,
-    borderBottomWidth: 1.5,
-    borderBottomColor: colors.border,
-  },
-  tab: {
-    flex: 1,
-    minHeight: 44,
-    alignItems: "center",
-    justifyContent: "center",
-    borderBottomWidth: 3,
-    borderBottomColor: "transparent",
-  },
-  tabSelected: {
-    borderBottomColor: colors.primary,
-  },
-  tabText: {
-    fontSize: 15,
-    color: colors.muted,
-  },
-  tabTextSelected: {
-    fontWeight: "700",
-    color: colors.primary,
-  },
-  list: {
-    flexGrow: 1,
-    gap: 12,
-    padding: 20,
-  },
-});
+const styles = themedStyles(() =>
+  StyleSheet.create({
+    screen: {
+      flex: 1,
+      backgroundColor: colors.bg,
+    },
+    content: {
+      flex: 1,
+      width: "100%",
+      maxWidth: 600,
+      alignSelf: "center",
+      paddingTop: 16,
+    },
+    tabs: {
+      flexDirection: "row",
+      marginHorizontal: 20,
+      borderBottomWidth: 1.5,
+      borderBottomColor: colors.border,
+    },
+    tab: {
+      flex: 1,
+      minHeight: 44,
+      alignItems: "center",
+      justifyContent: "center",
+      borderBottomWidth: 3,
+      borderBottomColor: "transparent",
+    },
+    tabSelected: {
+      borderBottomColor: colors.primary,
+    },
+    tabText: {
+      fontSize: 15,
+      color: colors.muted,
+    },
+    tabTextSelected: {
+      fontWeight: "700",
+      color: colors.primary,
+    },
+    list: {
+      flexGrow: 1,
+      gap: 12,
+      padding: 20,
+    },
+  }),
+);

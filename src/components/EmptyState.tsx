@@ -1,3 +1,4 @@
+import { colors, themedStyles } from "@/components/universal";
 import { StyleSheet, Text, View } from "react-native";
 
 type Props = {
@@ -14,16 +15,18 @@ export function EmptyState({ title, message }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  box: {
-    padding: 18,
-    borderWidth: 1.5,
-    borderStyle: "dashed",
-    borderColor: "#BDBDBD",
-    borderRadius: 12,
-    alignItems: "center",
-    gap: 4,
-  },
-  title: { fontSize: 14, fontWeight: "600", color: "#1F1F1F" },
-  message: { fontSize: 13, color: "#5E5E5E", textAlign: "center" },
-});
+const styles = themedStyles(() =>
+  StyleSheet.create({
+    box: {
+      padding: 18,
+      borderWidth: 1.5,
+      borderStyle: "dashed",
+      borderColor: colors.border,
+      borderRadius: 12,
+      alignItems: "center",
+      gap: 4,
+    },
+    title: { fontSize: 14, fontWeight: "600", color: colors.text },
+    message: { fontSize: 13, color: colors.muted, textAlign: "center" },
+  }),
+);

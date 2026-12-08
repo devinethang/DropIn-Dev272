@@ -1,5 +1,6 @@
 import { colors, styles } from "@/components/universal";
 import { getSupabase } from "@/lib/supabase";
+import { useTheme } from "@/lib/themeContext";
 import { useMutation } from "@tanstack/react-query";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useState } from "react";
@@ -9,12 +10,14 @@ import {
   Image,
   Pressable,
   ScrollView,
+  Switch,
   Text,
   TextInput,
   View,
 } from "react-native";
 
 export default function ProfileScreen() {
+  const { isDark, setDarkMode } = useTheme();
   const supabase = getSupabase();
   const [userId, setUserId] = useState("");
   const [username, setUsername] = useState("");
@@ -535,6 +538,30 @@ export default function ProfileScreen() {
             </Pressable>
           </>
         )}
+      </View>
+
+      <Text
+        style={{
+          fontSize: 16,
+          fontWeight: "600",
+          color: colors.primary,
+          marginTop: 8,
+          marginBottom: 12,
+        }}
+      >
+        Appearance
+      </Text>
+
+      <View style={styles.card}>
+        <View style={styles.ProfileAccountRow}>
+          <Text style={styles.ProfileAccountText}>Dark Mode</Text>
+          <Switch
+            value={isDark}
+            onValueChange={setDarkMode}
+            trackColor={{ false: colors.border, true: colors.primary }}
+            accessibilityLabel="Dark mode"
+          />
+        </View>
       </View>
 
       <Text
