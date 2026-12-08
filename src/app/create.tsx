@@ -7,6 +7,7 @@ import { useState } from "react";
 import {
   Alert,
   KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -101,7 +102,10 @@ export default function CreateGame() {
       style={{ flex: 1, backgroundColor: colors.bg }}
       edges={["top"]}
     >
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={undefined}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "android" ? "height" : undefined}
+      >
         <ScrollView
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"

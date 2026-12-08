@@ -14,6 +14,8 @@ import {
   ActivityIndicator,
   Alert,
   Keyboard,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -118,161 +120,166 @@ export default function Invites() {
   };
 
   return (
-    <ScrollView
-      ref={scrollRef}
-      testID="invites-scroll"
-      style={styles.container}
-      keyboardShouldPersistTaps="handled"
-      keyboardDismissMode="interactive"
-      automaticallyAdjustKeyboardInsets
-      contentContainerStyle={{
-        paddingTop: 20,
-        paddingBottom: 40,
-      }}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
-      contentInsetAdjustmentBehavior="automatic"
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === "android" ? "height" : undefined}
     >
-      <Text style={local.sectionLabel} accessibilityRole="header">
-        Received Invites
-      </Text>
-
-      {received.isLoading ? (
-        <View style={[styles.card, local.centered]}>
-          <ActivityIndicator />
-        </View>
-      ) : received.error ? (
-        <View style={[styles.card, local.centered]}>
-          <Text style={local.emptyTitle}>Couldn&apos;t load invites</Text>
-          <Pressable onPress={() => received.refetch()}>
-            <Text style={local.link}>Try again</Text>
-          </Pressable>
-        </View>
-      ) : invites.length === 0 ? (
-        <View style={[styles.card, local.centered]}>
-          <Text style={local.emptyTitle}>No invites yet</Text>
-          <Text style={local.emptyText}>
-            Invitations to join games will appear here.
-          </Text>
-        </View>
-      ) : (
-        invites.map((invite) => (
-          <View key={invite.id} style={styles.card}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`View ${invite.game?.title ?? "game"} details`}
-              onPress={() =>
-                router.push({
-                  pathname: "/game/[id]",
-                  params: { id: invite.game_id },
-                })
-              }
-            >
-              <Text style={local.gameTitle}>
-                {invite.game?.title ?? "Game"}
-              </Text>
-              {invite.game ? (
-                <>
-                  <Text style={local.gameMeta}>
-                    {invite.game.sport} · {formatWhen(invite.game.event_date)}
-                  </Text>
-                  <Text style={local.gameMeta}>{invite.game.location}</Text>
-                </>
-              ) : null}
-            </Pressable>
-
-            <View style={local.row}>
-              <Pressable
-                accessibilityRole="button"
-                style={[styles.button, local.flex]}
-                disabled={answering}
-                onPress={() => handleAccept(invite.id)}
-              >
-                <Text style={local.buttonText}>Accept</Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                style={[local.outlineButton, local.flex]}
-                disabled={answering}
-                onPress={() => handleDecline(invite.id)}
-              >
-                <Text style={local.outlineText}>Decline</Text>
-              </Pressable>
-            </View>
-          </View>
-        ))
-      )}
-
-      <Text
-        style={[local.sectionLabel, { marginTop: 18 }]}
-        accessibilityRole="header"
+      <ScrollView
+        ref={scrollRef}
+        testID="invites-scroll"
+        style={styles.container}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        automaticallyAdjustKeyboardInsets
+        contentContainerStyle={{
+          paddingTop: 20,
+          paddingBottom: 40,
+        }}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+        contentInsetAdjustmentBehavior="automatic"
       >
-        Invite a Player
-      </Text>
+        <Text style={local.sectionLabel} accessibilityRole="header">
+          Received Invites
+        </Text>
 
-      <View style={styles.card}>
-        <Text style={local.label}>Game</Text>
-        {myGames.length === 0 ? (
-          <Text style={local.emptyText}>
-            Host or join an upcoming game to invite players.
-          </Text>
+        {received.isLoading ? (
+          <View style={[styles.card, local.centered]}>
+            <ActivityIndicator />
+          </View>
+        ) : received.error ? (
+          <View style={[styles.card, local.centered]}>
+            <Text style={local.emptyTitle}>Couldn&apos;t load invites</Text>
+            <Pressable onPress={() => received.refetch()}>
+              <Text style={local.link}>Try again</Text>
+            </Pressable>
+          </View>
+        ) : invites.length === 0 ? (
+          <View style={[styles.card, local.centered]}>
+            <Text style={local.emptyTitle}>No invites yet</Text>
+            <Text style={local.emptyText}>
+              Invitations to join games will appear here.
+            </Text>
+          </View>
         ) : (
-          myGames.map((game) => {
-            const selected = game.id === gameId;
-            return (
+          invites.map((invite) => (
+            <View key={invite.id} style={styles.card}>
               <Pressable
-                key={game.id}
-                accessibilityRole="radio"
-                accessibilityState={{ selected }}
-                onPress={() => setGameId(game.id)}
-                style={[local.option, selected && local.optionSelected]}
+                accessibilityRole="button"
+                accessibilityLabel={`View ${invite.game?.title ?? "game"} details`}
+                onPress={() =>
+                  router.push({
+                    pathname: "/game/[id]",
+                    params: { id: invite.game_id },
+                  })
+                }
               >
-                <Text style={local.gameTitle}>{game.title}</Text>
-                <Text style={local.gameMeta}>
-                  {game.sport} · {formatWhen(game.event_date)}
+                <Text style={local.gameTitle}>
+                  {invite.game?.title ?? "Game"}
                 </Text>
+                {invite.game ? (
+                  <>
+                    <Text style={local.gameMeta}>
+                      {invite.game.sport} · {formatWhen(invite.game.event_date)}
+                    </Text>
+                    <Text style={local.gameMeta}>{invite.game.location}</Text>
+                  </>
+                ) : null}
               </Pressable>
-            );
-          })
+
+              <View style={local.row}>
+                <Pressable
+                  accessibilityRole="button"
+                  style={[styles.button, local.flex]}
+                  disabled={answering}
+                  onPress={() => handleAccept(invite.id)}
+                >
+                  <Text style={local.buttonText}>Accept</Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  style={[local.outlineButton, local.flex]}
+                  disabled={answering}
+                  onPress={() => handleDecline(invite.id)}
+                >
+                  <Text style={local.outlineText}>Decline</Text>
+                </Pressable>
+              </View>
+            </View>
+          ))
         )}
 
-        <Text style={[local.label, { marginTop: 12 }]}>Player email</Text>
-        <TextInput
-          style={styles.input}
-          onChangeText={(text) => {
-            setEmail(text);
-            if (emailError) setEmailError(null);
-          }}
-          value={email}
-          placeholder="friend@example.com"
-          placeholderTextColor={colors.muted}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-          returnKeyType="send"
-          onSubmitEditing={handleSend}
-          onFocus={() => {
-            // Wait for the keyboard to open, then scroll the field into view.
-            setTimeout(() => {
-              scrollRef.current?.scrollToEnd({ animated: true });
-            }, 300);
-          }}
-        />
-        {emailError ? <Text style={local.error}>{emailError}</Text> : null}
-
-        <Pressable
-          accessibilityRole="button"
-          onPress={handleSend}
-          disabled={sendInvite.isPending}
-          style={[styles.button, sendInvite.isPending && { opacity: 0.6 }]}
+        <Text
+          style={[local.sectionLabel, { marginTop: 18 }]}
+          accessibilityRole="header"
         >
-          <Text style={local.buttonText}>
-            {sendInvite.isPending ? "Sending…" : "Send Invite"}
-          </Text>
-        </Pressable>
-      </View>
-    </ScrollView>
+          Invite a Player
+        </Text>
+
+        <View style={styles.card}>
+          <Text style={local.label}>Game</Text>
+          {myGames.length === 0 ? (
+            <Text style={local.emptyText}>
+              Host or join an upcoming game to invite players.
+            </Text>
+          ) : (
+            myGames.map((game) => {
+              const selected = game.id === gameId;
+              return (
+                <Pressable
+                  key={game.id}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected }}
+                  onPress={() => setGameId(game.id)}
+                  style={[local.option, selected && local.optionSelected]}
+                >
+                  <Text style={local.gameTitle}>{game.title}</Text>
+                  <Text style={local.gameMeta}>
+                    {game.sport} · {formatWhen(game.event_date)}
+                  </Text>
+                </Pressable>
+              );
+            })
+          )}
+
+          <Text style={[local.label, { marginTop: 12 }]}>Player email</Text>
+          <TextInput
+            style={styles.input}
+            onChangeText={(text) => {
+              setEmail(text);
+              if (emailError) setEmailError(null);
+            }}
+            value={email}
+            placeholder="friend@example.com"
+            placeholderTextColor={colors.muted}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            returnKeyType="send"
+            onSubmitEditing={handleSend}
+            onFocus={() => {
+              // Wait for the keyboard to open, then scroll the field into view.
+              setTimeout(() => {
+                scrollRef.current?.scrollToEnd({ animated: true });
+              }, 300);
+            }}
+          />
+          {emailError ? <Text style={local.error}>{emailError}</Text> : null}
+
+          <Pressable
+            accessibilityRole="button"
+            onPress={handleSend}
+            disabled={sendInvite.isPending}
+            style={[styles.button, sendInvite.isPending && { opacity: 0.6 }]}
+          >
+            <Text style={local.buttonText}>
+              {sendInvite.isPending ? "Sending…" : "Send Invite"}
+            </Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
