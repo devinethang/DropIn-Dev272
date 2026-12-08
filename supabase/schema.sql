@@ -13,18 +13,16 @@ create table public.games (
 
 create table public.participants (
   game_id uuid not null references public.games(id) on delete cascade,
-  user_id uuid not null references auth.users(id)
+  user_id uuid not null references auth.users(id),
   primary key (game_id, user_id)
 );
 
 create table public.profiles (
-  id uuid not null,
-  avatar_url text null,
-  bio text null,
-  username text null,
-  constraint profiles_pkey primary key (id),
-  constraint profiles_id_fkey foreign KEY (id) references auth.users (id) on delete CASCADE
-) TABLESPACE pg_default;
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text not null unique,
+  avatar_url text,
+  bio text
+);
 
 create table public.messages (
   id uuid not null default gen_random_uuid (),
@@ -65,13 +63,6 @@ $$;
 create trigger add_game_host
 after insert on public.games
 for each row execute function public.add_game_host();
-
-create table public.profiles (
-  id uuid primary key references auth.users(id) on delete cascade,
-  username text not null unique,
-  avatar_url text,
-  bio text
-);
 
 create unique index if not exists profiles_username_lower_unique
 on public.profiles (lower(username));
