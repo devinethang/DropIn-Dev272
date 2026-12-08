@@ -60,8 +60,8 @@ The identified keyboard obstruction issue will be addressed and retested before 
 
 - Sprint: 4
 - Date: 12/08/2026
-- Tester 1: Saabrin
-- Tester 2: Abdimalik
+- Tester 1: Saabrin, Mumtaas' Sister
+- Tester 2: Abdimalik, Mumtaas' Brother
 - Tester type: External users
 - Tester 1 device: Iphone
 - Tester 2 device: Iphone
