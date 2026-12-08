@@ -1,6 +1,8 @@
-import { StyleSheet } from "react-native";
+import { Appearance, StyleSheet } from "react-native";
 
-export const colors = {
+// Light and dark palettes. The app starts in the phone's appearance, and the
+// Dark Mode switch on the Profile screen overrides it (saved on the device).
+const lightColors = {
   bg: "#F8FAFF",
   border: "#C4CBD9",
   error: "#B91C1C",
@@ -19,362 +21,415 @@ export const colors = {
   ice: "#E9EEFA",
 };
 
-export const styles = StyleSheet.create({
-  main: {
-    flex: 1,
-    backgroundColor: colors.bg,
-  },
+const darkColors: typeof lightColors = {
+  bg: "#0F1420",
+  border: "#2E3850",
+  error: "#F87171",
+  surface: "#1A2233",
+  text: "#E6ECFA",
+  primary: "#4F7BEF",
+  secondary: "#A3B1CC",
+  accent: "#3A5BA8",
+  burgundy: "#E6ECFA",
+  teal: "#4F7BEF",
+  blue: "#2B3F6E",
+  slate: "#A3B1CC",
+  white: "#FFFFFF",
+  muted: "#8593AE",
+  silver: "#3A4560",
+  ice: "#22304F",
+};
 
-  container: {
-    flex: 1,
-    padding: 20,
-    gap: 16,
-    backgroundColor: colors.bg,
-  },
+export type ColorScheme = "light" | "dark";
 
-  title: {
-    fontSize: 30,
-    fontWeight: "700",
-    textAlign: "left",
-    color: colors.text,
-  },
+let currentScheme: ColorScheme =
+  Appearance.getColorScheme() === "dark" ? "dark" : "light";
 
-  list: {
-    padding: 8,
-    gap: 12,
-  },
+// One shared object, updated in place when the theme changes, so every file
+// that imports `colors` sees the new values after the app re-renders.
+export const colors: typeof lightColors = {
+  ...(currentScheme === "dark" ? darkColors : lightColors),
+};
 
-  row: {
-    padding: 16,
-    backgroundColor: colors.surface,
-    flexDirection: "column",
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    gap: 6,
-  },
+const themedSheets: { target: object; factory: () => object }[] = [];
 
-  rowTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    color: colors.text,
-  },
+// Wrap a StyleSheet.create call so its colors update when the theme changes.
+export function themedStyles<T extends object>(factory: () => T): T {
+  const target = factory();
+  themedSheets.push({ target, factory });
+  return target;
+}
 
-  searchBar: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 10,
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 8,
-  },
+export function getColorScheme(): ColorScheme {
+  return currentScheme;
+}
 
-  searchButton: {
-    backgroundColor: colors.primary,
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+export function applyColorScheme(scheme: ColorScheme) {
+  currentScheme = scheme;
+  Object.assign(colors, scheme === "dark" ? darkColors : lightColors);
+  for (const sheet of themedSheets) {
+    Object.assign(sheet.target, sheet.factory());
+  }
+}
 
-  editButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.blue,
-    borderRadius: 10,
-    padding: 10,
-  },
+export const styles = themedStyles(() =>
+  StyleSheet.create({
+    main: {
+      flex: 1,
+      backgroundColor: colors.bg,
+    },
 
-  item: {
-    fontSize: 20,
-    textAlign: "center",
-    padding: 8,
-    color: colors.text,
-  },
+    container: {
+      flex: 1,
+      padding: 20,
+      gap: 16,
+      backgroundColor: colors.bg,
+    },
 
-  input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    alignSelf: "stretch",
-    backgroundColor: colors.surface,
-    color: colors.text,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
-    minHeight: 50,
-  },
+    title: {
+      fontSize: 30,
+      fontWeight: "700",
+      textAlign: "left",
+      color: colors.text,
+    },
 
-  inputError: {
-    borderColor: colors.error,
-  },
+    list: {
+      padding: 8,
+      gap: 12,
+    },
 
-  error: {
-    color: colors.error,
-    fontSize: 13,
-  },
+    row: {
+      padding: 16,
+      backgroundColor: colors.surface,
+      flexDirection: "column",
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 12,
+      gap: 6,
+    },
 
-  label: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: colors.text,
-  },
+    rowTitle: {
+      fontSize: 18,
+      fontWeight: "600",
+      color: colors.text,
+    },
 
-  form: {
-    flexGrow: 1,
-    padding: 20,
-    gap: 16,
-    backgroundColor: colors.bg,
-  },
+    searchBar: {
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: 10,
+      backgroundColor: colors.surface,
+      borderRadius: 12,
+      padding: 8,
+    },
 
-  timeInput: {
-    flex: 1,
-  },
+    searchButton: {
+      backgroundColor: colors.primary,
+      borderRadius: 10,
+      paddingVertical: 12,
+      paddingHorizontal: 16,
+      alignItems: "center",
+      justifyContent: "center",
+    },
 
-  fieldRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
+    editButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: colors.blue,
+      borderRadius: 10,
+      padding: 10,
+    },
 
-  dataDisplay: {
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 16,
-    gap: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
+    item: {
+      fontSize: 20,
+      textAlign: "center",
+      padding: 8,
+      color: colors.text,
+    },
 
-  center: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-  },
+    input: {
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 12,
+      alignSelf: "stretch",
+      backgroundColor: colors.surface,
+      color: colors.text,
+      paddingHorizontal: 14,
+      paddingVertical: 12,
+      fontSize: 16,
+      minHeight: 50,
+    },
 
-  link: {
-    color: colors.primary,
-    fontWeight: "600",
-  },
+    inputError: {
+      borderColor: colors.error,
+    },
 
-  button: {
-    backgroundColor: colors.primary,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-    alignItems: "center",
-    justifyContent: "center",
-  },
+    error: {
+      color: colors.error,
+      fontSize: 13,
+    },
 
-  buttonText: {
-    color: colors.white,
-    fontSize: 16,
-    fontWeight: "600",
-  },
+    label: {
+      fontSize: 16,
+      fontWeight: "600",
+      color: colors.text,
+    },
 
-  card: {
-    padding: 18,
-    borderRadius: 14,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    gap: 8,
-  },
+    form: {
+      flexGrow: 1,
+      padding: 20,
+      gap: 16,
+      backgroundColor: colors.bg,
+    },
 
-  cardMain: {
-    gap: 6,
-  },
+    timeInput: {
+      flex: 1,
+    },
 
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: colors.text,
-  },
+    fieldRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10,
+    },
 
-  cardSub: {
-    fontSize: 14,
-    color: colors.muted,
-  },
+    dataDisplay: {
+      backgroundColor: colors.surface,
+      borderRadius: 12,
+      padding: 16,
+      gap: 10,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
 
-  listButton: {
-    justifyContent: "center",
-    padding: 18,
-    marginVertical: 6,
-    backgroundColor: colors.surface,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: colors.border,
-    gap: 6,
-  },
+    center: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 12,
+    },
 
-  LoginButton: {
-    height: 50,
-    backgroundColor: colors.primary,
-    borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: 8,
-  },
+    link: {
+      color: colors.primary,
+      fontWeight: "600",
+    },
 
-  LoginInput: {
-    height: 50,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    marginBottom: 16,
-    fontSize: 16,
-    backgroundColor: colors.surface,
-    color: colors.text,
-  },
+    button: {
+      backgroundColor: colors.primary,
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      borderRadius: 12,
+      alignSelf: "flex-start",
+      alignItems: "center",
+      justifyContent: "center",
+    },
 
-  WelcomeTitle: {
-    fontSize: 28,
-    fontWeight: "700",
-    marginBottom: 24,
-    textAlign: "center",
-    color: colors.text,
-  },
+    buttonText: {
+      color: colors.white,
+      fontSize: 16,
+      fontWeight: "600",
+    },
 
-  WelcomeContainer: {
-    flex: 1,
-    justifyContent: "center",
-    paddingHorizontal: 24,
-    backgroundColor: colors.bg,
-  },
+    card: {
+      padding: 18,
+      borderRadius: 14,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      gap: 8,
+    },
 
-  LoginContainer: {
-    flexGrow: 1,
-    justifyContent: "center",
-    paddingVertical: 32,
-  },
+    cardMain: {
+      gap: 6,
+    },
 
-  LoginLogo: {
-    width: 82,
-    height: 82,
-    alignSelf: "center",
-    marginBottom: 10,
-  },
+    cardTitle: {
+      fontSize: 18,
+      fontWeight: "700",
+      color: colors.text,
+    },
 
-  LoginTitle: {
-    fontSize: 38,
-    fontWeight: "800",
-    letterSpacing: 3,
-    textAlign: "center",
-    color: colors.primary,
-  },
+    cardSub: {
+      fontSize: 14,
+      color: colors.muted,
+    },
 
-  LoginSubtitle: {
-    fontSize: 14,
-    textAlign: "center",
-    color: colors.secondary,
-    marginTop: 8,
-    marginBottom: 26,
-  },
+    listButton: {
+      justifyContent: "center",
+      padding: 18,
+      marginVertical: 6,
+      backgroundColor: colors.surface,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: colors.border,
+      gap: 6,
+    },
 
-  LoginCard: {
-    backgroundColor: colors.surface,
-    borderRadius: 24,
-    padding: 28,
-    borderWidth: 1,
-    borderColor: colors.border,
-    shadowColor: colors.secondary,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 16,
-    elevation: 5,
-  },
+    LoginButton: {
+      height: 50,
+      backgroundColor: colors.primary,
+      borderRadius: 12,
+      justifyContent: "center",
+      alignItems: "center",
+      marginTop: 8,
+    },
 
-  LoginLabel: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: colors.secondary,
-    marginBottom: 8,
-  },
+    LoginInput: {
+      height: 50,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 12,
+      paddingHorizontal: 14,
+      marginBottom: 16,
+      fontSize: 16,
+      backgroundColor: colors.surface,
+      color: colors.text,
+    },
 
-  RegisterButton: {
-    height: 50,
-    backgroundColor: colors.blue,
-    borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: 12,
-  },
+    WelcomeTitle: {
+      fontSize: 28,
+      fontWeight: "700",
+      marginBottom: 24,
+      textAlign: "center",
+      color: colors.text,
+    },
 
-  RegisterButtonText: {
-    color: colors.text,
-    fontSize: 16,
-    fontWeight: "600",
-  },
+    WelcomeContainer: {
+      flex: 1,
+      justifyContent: "center",
+      paddingHorizontal: 24,
+      backgroundColor: colors.bg,
+    },
 
-  ProfileContainer: {
-    flexGrow: 1,
-    padding: 20,
-    paddingTop: 60,
-    gap: 20,
-    backgroundColor: colors.bg,
-  },
+    LoginContainer: {
+      flexGrow: 1,
+      justifyContent: "center",
+      paddingVertical: 32,
+    },
 
-  ProfileHeader: {
-    alignItems: "center",
-    gap: 10,
-    paddingVertical: 20,
-  },
+    LoginLogo: {
+      width: 82,
+      height: 82,
+      alignSelf: "center",
+      marginBottom: 10,
+    },
 
-  ProfileAvatar: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: colors.surface,
-  },
+    LoginTitle: {
+      fontSize: 38,
+      fontWeight: "800",
+      letterSpacing: 3,
+      textAlign: "center",
+      color: colors.primary,
+    },
 
-  ProfileUsername: {
-    fontSize: 26,
-    fontWeight: "700",
-    color: colors.text,
-    marginTop: 8,
-  },
+    LoginSubtitle: {
+      fontSize: 14,
+      textAlign: "center",
+      color: colors.secondary,
+      marginTop: 8,
+      marginBottom: 26,
+    },
 
-  ProfileButton: {
-    backgroundColor: colors.primary,
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 10,
-  },
+    LoginCard: {
+      backgroundColor: colors.surface,
+      borderRadius: 24,
+      padding: 28,
+      borderWidth: 1,
+      borderColor: colors.border,
+      shadowColor: colors.secondary,
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.12,
+      shadowRadius: 16,
+      elevation: 5,
+    },
 
-  ProfileAccountRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingVertical: 12,
-  },
+    LoginLabel: {
+      fontSize: 14,
+      fontWeight: "500",
+      color: colors.secondary,
+      marginBottom: 8,
+    },
 
-  ProfileAccountText: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: colors.text,
-  },
+    RegisterButton: {
+      height: 50,
+      backgroundColor: colors.blue,
+      borderRadius: 12,
+      justifyContent: "center",
+      alignItems: "center",
+      marginTop: 12,
+    },
 
-  ProfileDivider: {
-    height: 1,
-    backgroundColor: colors.border,
-  },
+    RegisterButtonText: {
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: "600",
+    },
 
-  ProfileDeleteText: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: colors.error,
-  },
+    ProfileContainer: {
+      flexGrow: 1,
+      padding: 20,
+      paddingTop: 60,
+      gap: 20,
+      backgroundColor: colors.bg,
+    },
 
-  ProfileDeleteArrow: {
-    color: colors.error,
-    fontSize: 22,
-  },
-});
+    ProfileHeader: {
+      alignItems: "center",
+      gap: 10,
+      paddingVertical: 20,
+    },
+
+    ProfileAvatar: {
+      width: 100,
+      height: 100,
+      borderRadius: 50,
+      backgroundColor: colors.surface,
+    },
+
+    ProfileUsername: {
+      fontSize: 26,
+      fontWeight: "700",
+      color: colors.text,
+      marginTop: 8,
+    },
+
+    ProfileButton: {
+      backgroundColor: colors.primary,
+      borderRadius: 12,
+      paddingVertical: 14,
+      alignItems: "center",
+      justifyContent: "center",
+      marginTop: 10,
+    },
+
+    ProfileAccountRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      paddingVertical: 12,
+    },
+
+    ProfileAccountText: {
+      fontSize: 16,
+      fontWeight: "600",
+      color: colors.text,
+    },
+
+    ProfileDivider: {
+      height: 1,
+      backgroundColor: colors.border,
+    },
+
+    ProfileDeleteText: {
+      fontSize: 16,
+      fontWeight: "600",
+      color: colors.error,
+    },
+
+    ProfileDeleteArrow: {
+      color: colors.error,
+      fontSize: 22,
+    },
+  }),
+);

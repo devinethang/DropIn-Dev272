@@ -8,6 +8,7 @@ import {
 import { Alert } from "react-native";
 
 import ProfileScreen from "@/app/(tabs)/profile";
+import { ThemeContext } from "@/lib/themeContext";
 
 const mockGetUser = jest.fn();
 const mockMaybeSingle = jest.fn();
@@ -236,4 +237,24 @@ test("delete account requires confirmation", async () => {
   );
 
   expect(mockSupabase.functions.invoke).not.toHaveBeenCalled();
+});
+
+test("dark mode switch calls setDarkMode", async () => {
+  const setDarkMode = jest.fn();
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+  });
+
+  await render(
+    <ThemeContext.Provider value={{ isDark: false, setDarkMode }}>
+      <QueryClientProvider client={queryClient}>
+        <ProfileScreen />
+      </QueryClientProvider>
+    </ThemeContext.Provider>,
+  );
+
+  const toggle = await screen.findByLabelText("Dark mode");
+  await fireEvent(toggle, "valueChange", true);
+
+  expect(setDarkMode).toHaveBeenCalledWith(true);
 });

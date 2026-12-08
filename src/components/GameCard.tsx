@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { formatGameDate, formatGameTime, type Game } from "../data/games";
-import { colors } from "./universal";
+import { colors, themedStyles } from "./universal";
 
 type Props = {
   game: Game;
@@ -81,38 +81,45 @@ export function GameCard({
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    overflow: "hidden",
-  },
-  cardFull: { borderStyle: "dashed", borderColor: colors.silver },
-  body: { padding: 14, gap: 4 },
-  pressed: { backgroundColor: colors.ice },
-  topRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 8,
-  },
-  title: { flexShrink: 1, fontSize: 16, fontWeight: "700", color: colors.text },
-  count: { fontSize: 13, color: colors.muted },
-  countStrong: { fontWeight: "600", color: colors.text },
-  textFull: { color: colors.muted },
-  meta: { fontSize: 14, color: colors.muted },
-  cancel: {
-    alignSelf: "flex-start",
-    minHeight: 44,
-    justifyContent: "center",
-    marginHorizontal: 14,
-    marginBottom: 14,
-    paddingHorizontal: 14,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    borderRadius: 8,
-  },
-  cancelText: { fontSize: 14, fontWeight: "600", color: colors.primary },
-});
+const styles = themedStyles(() =>
+  StyleSheet.create({
+    card: {
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      borderRadius: 12,
+      overflow: "hidden",
+    },
+    cardFull: { borderStyle: "dashed", borderColor: colors.silver },
+    body: { padding: 14, gap: 4 },
+    pressed: { backgroundColor: colors.ice },
+    topRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: 8,
+    },
+    title: {
+      flexShrink: 1,
+      fontSize: 16,
+      fontWeight: "700",
+      color: colors.text,
+    },
+    count: { fontSize: 13, color: colors.muted },
+    countStrong: { fontWeight: "600", color: colors.text },
+    textFull: { color: colors.muted },
+    meta: { fontSize: 14, color: colors.muted },
+    cancel: {
+      alignSelf: "flex-start",
+      minHeight: 44,
+      justifyContent: "center",
+      marginHorizontal: 14,
+      marginBottom: 14,
+      paddingHorizontal: 14,
+      borderWidth: 1,
+      borderColor: colors.primary,
+      borderRadius: 8,
+    },
+    cancelText: { fontSize: 14, fontWeight: "600", color: colors.primary },
+  }),
+);
