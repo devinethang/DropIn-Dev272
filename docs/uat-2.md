@@ -1,0 +1,56 @@
+# Drop In - User Acceptance Testing
+
+## Testing Information
+
+- Sprint: 4
+- Date: 12/08/2026
+- Tester 1: Saabrin
+- Tester 2: Abdimalik
+- Tester type: External users
+- Tester 1 device: Iphone
+- Tester 2 device: Iphone
+- Environment: Expo Go
+
+## UAT Results
+
+| ID | User Story | Steps | Expected Result | Tester 1 Result | Tester 2 Result | Related Issue |
+| --- | --- | --- | --- | --- | --- | --- |
+| UAT-01 | Account registration | Register, verify email, and sign in | Account is created and user can sign in | Pass | Pass | N/A |
+| UAT-02 | Profile management | Update username, bio, and profile photo | Changes are saved and persist | Pass | Pass | N/A |
+| UAT-03 | Discover games | Browse, search, filter, and view game details | Relevant games and details are displayed | Pass | Pass | N/A |
+| UAT-04 | Join and leave games | Join a game, locate it under My Games, and leave | Game membership updates correctly | Pass | Pass | N/A |
+| UAT-05 | Host a game | Create a game and locate it under Hosting | Game is created and displayed correctly | Pass | Pass | N/A |
+| UAT-06 | Invitations | Send and accept a game invitation | Invitation is delivered and accepted game appears under Joined | Pass | Pass | N/A |
+| UAT-07 | Messaging | Send, receive, and respond to messages | Messages are delivered and displayed in real time | Pass | Pass | N/A |
+| UAT-08 | Session management | Close and reopen the app, sign out, and sign back in | Session and account information are maintained correctly | Pass | Pass | N/A |
+| UAT-09 | Account deletion | Delete a test account | Account and associated data are removed according to the account deletion policy, and the user returns to Sign In | Pass | Pass | N/A |
+
+## External Tester Feedback
+
+### Tester 1
+
+- Saabrin liked the app's concept and its focus on sports. However, she felt that the available sports options were limited and suggested adding more sports in the future
+
+### Tester 2
+
+- The tester did not provide any additional feedback or suggestions.
+
+## Issues Identified
+
+No usability, functional, or blocking issues were identified during this round of user acceptance testing.
+
+## Conclusion
+
+All nine user stories were successfully tested by two external users using Expo Go. Both testers completed all testing scenarios without encountering any issues.
+
+- Total external testers: 2
+- Total user stories tested: 9
+- Total test executions: 18
+- Passed: 18
+- Failed: 0
+- Pass rate: 100%
+- Usability issues identified: 0
+- Functional issues identified: 0
+- Blocking issues identified: 0
+
+All user acceptance criteria tested during this round were successfully met.
