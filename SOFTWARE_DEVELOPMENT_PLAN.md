@@ -1,8 +1,8 @@
 # Software Development Plan
 
-**Project:** Drop In
-**Platform:** React Native with Expo
-**Timeline:** 6 Weeks
+**Project:** Drop In  
+**Platform:** React Native with Expo  
+**Timeline:** 5 Weeks  
 **Team Members:** [devinethang](https://github.com/devinethang), [alexmorari7](https://github.com/alexmorari7), [jordangatewood28](https://github.com/jordangatewood28), [MM-109](https://github.com/MM-109)
 
 ---
@@ -11,7 +11,7 @@
 
 This project aims to develop a mobile application that connects people through sports by helping them discover, organize, and participate in local recreational sports games.
 
-Users will be able to explore available games, view game details, create games, and join or leave activities. The app will also support user profile functionality, email invitations for friends and family, and real-time in-app messaging between players.
+Users will be able to explore available games, view game details, create games, and join or leave activities. The app also supports user profile functionality, email invitations for friends and family, real-time in-app messaging between players, and customizable appearance settings.
 
 ### Problem
 
@@ -53,11 +53,12 @@ To make it easier for people to connect through recreational sports by discoveri
 1. **Explore Games:** Browse available recreational sports games and search for activities.
 2. **Create Game:** Organize recreational sports games with relevant details.
 3. **Game Participation:** View game information and join or leave games.
-4. **Sign In:** Allow users to authenticate and access their accounts.
+4. **User Authentication:** Allow users to register, verify their email, sign in, and maintain authenticated sessions.
 5. **Email Invitations:** Invite friends and family to participate in games using email addresses.
 6. **My Games:** View games created or joined by the user.
 7. **Real-Time Messaging:** Allow players to communicate through in-app messages.
 8. **User Profile:** Allow users to view and update their account information, upload and update profile photos, sign out, and delete their accounts.
+9. **Appearance Settings:** Allow users to customize the application theme, support system appearance preferences, and maintain their selected preference across application restarts.
 
 ---
 
@@ -65,16 +66,17 @@ To make it easier for people to connect through recreational sports by discoveri
 
 ### In Scope
 
-- Home screen with search, upcoming games, and navigation to Explore and Invites.
+- Home screen with search, upcoming games, and navigation to New Game and My Games.
 - Game discovery for recreational sports.
 - Game details including sport, date, time, location, and description.
 - Create Game form with validation.
-- User authentication.
+- User registration, email verification, and authentication.
 - Join and Leave Game functionality.
 - My Games screen.
 - Email invitations for friends and family.
 - Real-time in-app messaging.
 - User profile with profile photo upload, Sign Out, and Delete Account functionality.
+- Appearance settings and dark mode support.
 - Remote game storage and data retrieval.
 - Local persistence for selected user preferences.
 - Navigation, loading states, error handling, and testing.
@@ -137,8 +139,7 @@ To make it easier for people to connect through recreational sports by discoveri
 | Game Details and Create Game screen structures | `MM-109` |
 | My Games screen structure | `alexmorari7` |
 | Invites screen structure | `MM-109` |
-| Reusable UI components and consistent styling | `MM-109` |
-| Reusable UI components and consistent styling | `jordangatewood28` |
+| Reusable UI components and consistent styling | `MM-109`, `jordangatewood28` |
 | Responsive layouts and accessibility for core screens | `devinethang`, `jordangatewood28` |
 | Wireframe consistency review | `devinethang`, `alexmorari7` |
 | Sprint 1 QA: Navigation and core screen functionality | `MM-109`, `devinethang` |
@@ -203,14 +204,14 @@ Implement functional authentication, remote game creation and retrieval, and gam
 
 | Deliverable | Owner |
 |---|---|
-| User profile and account management (#58) | `MM-109` |
-| Real-time in-app messaging (#59) | `devinethang` |
-| Email invitation functionality (#60) | `alexmorari7`, `jordangatewood28` |
-| Sprint 3 QA: User profile and communication functionality (#61) | `MM-109` |
-| Update schema.sql to reflect Supabase tables (#66) | `devinethang` |
-| Update README (#67) | `devinethang` |
-| Pull-to-refresh functionality (#72) | `jordangatewood28`, `devinethang` |
-| Sprint 3 closeout (#79) | `MM-109` |
+| User profile and account management | `MM-109` |
+| Real-time in-app messaging | `devinethang` |
+| Email invitation functionality | `alexmorari7`, `jordangatewood28` |
+| Sprint 3 QA: User profile and communication functionality | `MM-109` |
+| Update schema.sql to reflect Supabase tables | `devinethang` |
+| Update README | `devinethang` |
+| Pull-to-refresh functionality | `jordangatewood28`, `devinethang` |
+| Sprint 3 closeout | `MM-109` |
 
 **Sprint Goal**
 
@@ -226,7 +227,7 @@ Sprint 3 falls during Thanksgiving week. The team acknowledges that members may 
 
 **Planned Work**
 
-**Final Application Testing and Quality Assurance (#75)**
+**Final Application Testing and Quality Assurance**
 
 - Conduct User Acceptance Testing (UAT) for every user story on real phones.
 - Have at least three user stories tested by someone outside the team.
@@ -244,18 +245,20 @@ Sprint 3 falls during Thanksgiving week. The team acknowledges that members may 
 - Merge `develop` into `main` through a reviewed pull request.
 - Tag the final application commit `v1.0.0`.
 
-**Finalize UI and Application Polish (#76)**
+**Finalize UI and Application Polish**
 
 - Review and improve UI consistency across all screens.
 - Review application usability, accessibility, and responsive layouts.
 - Verify loading, empty, success, and error states across the application.
 - Ensure buttons and user interactions provide appropriate feedback.
 - Review the application icon and splash screen.
-- Ensure dark mode is handled consistently.
+- Implement appearance settings and dark mode support.
+- Verify theme consistency, system appearance support, and persistence across application restarts.
 - Remove unnecessary debug logs.
-- Resolve identified UI inconsistencies without introducing new application features.
+- Resolve identified UI inconsistencies.
+- Update application wireframes to reflect the final user flow.
 
-**Finalize README and Project Documentation (#77)**
+**Finalize README and Project Documentation**
 
 - Update the README to reflect the completed application.
 - Include the application name and description.
@@ -264,14 +267,17 @@ Sprint 3 falls during Thanksgiving week. The team acknowledges that members may 
 - Verify setup instructions using a clean clone.
 - Update team members and responsibilities where applicable.
 - Document known issues with their corresponding GitHub issue numbers.
-- Review the Software Development Plan and supporting project documentation.
+- Update the Software Development Plan to reflect the final application.
+- Consolidate user acceptance testing results into `docs/uat.md`.
+- Review supporting project documentation for consistency.
 
-**Prepare Final Presentation and Demo (#78)**
+**Prepare Final Presentation and Demo**
 
 - Prepare the final presentation slides.
 - Establish the application demonstration path.
 - Coordinate presentation responsibilities among team members.
 - Rehearse the final presentation and application demonstration.
+- Prepare a prerecorded application demonstration for the final presentation.
 - Record a 60–90 second backup demonstration video.
 - Include the backup demonstration video in `docs/` or provide a link in the README.
 
@@ -279,14 +285,16 @@ Sprint 3 falls during Thanksgiving week. The team acknowledges that members may 
 
 | Deliverable | Owner |
 |---|---|
-| Final application testing and quality assurance (#75) | Entire team |
-| Finalize UI and application polish (#76) | Entire team |
-| Finalize README and project documentation (#77) | `devinethang`, `MM-109` |
-| Prepare final presentation and demo (#78) | Entire team |
+| Final application testing and quality assurance | Entire team |
+| Finalize UI and application polish | Entire team |
+| Appearance settings and dark mode | `alexmorari7` |
+| Final application wireframes | `alexmorari7` |
+| Finalize README and project documentation | `devinethang`, `MM-109` |
+| Prepare final presentation and demo | Entire team |
 
 **Sprint Goal**
 
-Finalize the feature-complete Drop In application through comprehensive testing, bug resolution, UI improvements, project documentation, and presentation preparation. Ensure that the application is stable, accessible, and ready for the final release. No new application features will be introduced during Sprint 4.
+Finalize the feature-complete Drop In application through comprehensive testing, bug resolution, UI improvements, appearance settings, project documentation, and presentation preparation. Ensure that the application is stable and ready for the final release.
 
 **Due Date:** December 8, 2026
 
@@ -297,13 +305,14 @@ Finalize the feature-complete Drop In application through comprehensive testing,
 | Success Criterion | Measurement | Primary Owner |
 |---|---|---|
 | Navigation works correctly | Users can navigate between all required screens without errors | `MM-109`, `jordangatewood28` |
-| User authentication works | Users can sign in and maintain authenticated sessions | `MM-109` |
+| User authentication works | Users can register, verify their email, sign in, and maintain authenticated sessions | `MM-109` |
 | Game creation works | Valid submissions are saved to Supabase; invalid submissions display errors | `alexmorari7` |
 | Game data integration works | Games are retrieved from Supabase and displayed correctly | `alexmorari7` |
 | Game participation works | Joining or leaving a game updates participation records | `devinethang` |
 | User profile works | Users can view and update their account information, upload and update profile photos, sign out, and delete their accounts | `MM-109` |
 | Email invitations work | Users can invite friends and family through email with the correct game information | `alexmorari7`, `jordangatewood28` |
 | Real-time messaging works | Players can send and receive messages with updates appearing in real time | `devinethang` |
+| Appearance settings work | Users can change the application theme and maintain their selected preference across restarts | `alexmorari7` |
 | Application quality | Automated tests and required quality checks pass | Entire team |
 | Sprint QA coverage | Each sprint includes a dedicated QA issue, documented results, and verification of completed functionality | `MM-109`, `jordangatewood28` |
 | User experience | Screens follow consistent styling and provide clear feedback | Entire team |
@@ -321,32 +330,34 @@ QA testing and UI consistency will take place throughout development rather than
 | Expo Router | Screen navigation, tabs, stack navigation, and dynamic routes |
 | Supabase | Remote database, authentication, backend services, and real-time messaging |
 | Supabase Storage | Profile photo storage |
+| Supabase Edge Functions | Backend operations and email invitation delivery |
 | TanStack Query | Remote data fetching, caching, and synchronization |
-| AsyncStorage | Local persistence |
+| AsyncStorage | Local persistence and user preferences |
 | React Hook Form and Zod | Form management and validation |
+| Expo Image Picker | Profile photo selection and camera access |
 | Jest and React Native Testing Library | Automated testing |
 | ESLint and Prettier | Code quality and formatting |
 | Husky | Pre-commit quality checks |
 | GitHub Projects | Task management and sprint tracking |
 | GitHub Pull Requests | Code review and controlled merging |
 | Microsoft Teams | Team communication, meetings, and progress updates |
-| Email delivery service | Sending game invitations to recipient email addresses |
+| Resend | Sending game invitations to recipient email addresses |
 
 ---
 
 ## 6. Data
 
-The following is a proposed initial data model. The team will review and finalize the schema during implementation.
+The application uses Supabase for remote data storage, authentication, profile photo storage, and real-time messaging.
 
-| Table or API Resource | Fields | Screens That Use It |
-|---|---|---|
-| Games | `id`, `title`, `sport`, `description`, `location`, `game_date`, `capacity`, `created_by` | Home, Explore, Game Details, Create Game |
-| Profiles | `id`, `display_name`, `email`, `profile_photo_url` | Sign In, Profile, Game Details, My Games, Invites |
-| Participants | `id`, `game_id`, `user_id`, `status` | Game Details, My Games |
-| Invitations | `id`, `game_id`, `sender_id`, `recipient_email`, `status` | Invites, Game Details |
-| Messages | `id`, `sender_id`, `recipient_id`, `content`, `created_at` | Messaging |
+TanStack Query manages remote data fetching, caching, and synchronization. AsyncStorage maintains authenticated sessions and selected user preferences locally.
 
-The messaging and invitation data structures will begin development in Sprint 2 and be expanded during Sprint 3. The user profile structure will also be expanded during Sprint 3 to support profile photos and account management functionality.
+The database structure and supporting SQL files are documented below:
+
+- [Database Schema](supabase/schema.sql)
+- [Invitations Schema](supabase/invitations.sql)
+- [Game Host Trigger](supabase/add-game-host-trigger.sql)
+
+Additional backend setup instructions and required environment variables are documented in the [README](README.md).
 
 ---
 
@@ -436,6 +447,7 @@ Microsoft Teams is the team's agreed communication platform for meetings, progre
 - Review visual consistency across screens.
 - Collaborate with frontend developers to align implementation with approved wireframes.
 - Identify usability improvements and accessibility concerns.
+- Implement appearance settings and dark mode support.
 
 ### QA / Tester and Secondary Frontend Developer: `MM-109`
 
@@ -448,6 +460,7 @@ Microsoft Teams is the team's agreed communication platform for meetings, progre
 - Run automated tests and quality checks.
 - Review changes for regressions throughout development.
 - Coordinate final regression testing before submission.
+- Conduct and document user acceptance testing.
 
 **Secondary Responsibilities: Frontend Development**
 
@@ -485,9 +498,15 @@ Each member will also provide additional support through code reviews, testing, 
 
 Before merging, the team will verify that the required checks pass:
 
-- ESLint
-- Prettier
-- TypeScript
-- Automated tests
+- ESLint: `pnpm lint`
+- Prettier: `pnpm format:check`
+- TypeScript: `pnpm exec tsc --noEmit`
+- Automated tests: `pnpm test`
 
 All pull requests require at least one approving review before merging.
+
+### Final Release
+
+The final application will be merged from `develop` into `main` through a reviewed pull request.
+
+The final application commit will be tagged `v1.0.0` after the required quality checks have passed. The tagged commit will serve as the final application release submitted for grading.
