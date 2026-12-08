@@ -1,8 +1,16 @@
+import {
+  applyColorScheme,
+  colors,
+  getColorScheme,
+} from "@/components/universal";
 import { getSupabase } from "@/lib/supabase";
+import { THEME_STORAGE_KEY, ThemeContext } from "@/lib/themeContext";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { Session } from "@supabase/supabase-js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack, useRouter, useSegments } from "expo-router";
-import { useEffect, useState } from "react";
+import { StatusBar } from "expo-status-bar";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Alert, View } from "react-native";
 
 const queryClient = new QueryClient();
@@ -14,9 +22,48 @@ export default function RootLayout() {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [profileReady, setProfileReady] = useState<string | null>(null);
+  const [themeReady, setThemeReady] = useState(false);
+  const [isDark, setIsDark] = useState(getColorScheme() === "dark");
+  const [themeVersion, setThemeVersion] = useState(0);
+  const returnToProfile = useRef(false);
 
   const userId = session?.user.id;
   const username = session?.user.user_metadata.username;
+
+  // Load the saved Dark Mode choice (if any) before showing the app.
+  useEffect(() => {
+    AsyncStorage.getItem(THEME_STORAGE_KEY)
+      .then((saved) => {
+        if (saved === "dark" || saved === "light") {
+          applyColorScheme(saved);
+          setIsDark(saved === "dark");
+        }
+      })
+      .catch(() => {})
+      .finally(() => setThemeReady(true));
+  }, []);
+
+  const setDarkMode = useCallback((dark: boolean) => {
+    const scheme = dark ? "dark" : "light";
+    applyColorScheme(scheme);
+    setIsDark(dark);
+    // Remount the screens so they redraw with the new colors.
+    returnToProfile.current = true;
+    setThemeVersion((version) => version + 1);
+    AsyncStorage.setItem(THEME_STORAGE_KEY, scheme).catch(() => {});
+  }, []);
+
+  // After the screens remount, go back to Profile, where the switch is.
+  useEffect(() => {
+    if (!returnToProfile.current) return;
+    returnToProfile.current = false;
+    router.replace("/profile");
+  }, [themeVersion, router]);
+
+  const themeValue = useMemo(
+    () => ({ isDark, setDarkMode }),
+    [isDark, setDarkMode],
+  );
 
   useEffect(() => {
     supabase.auth
@@ -110,29 +157,39 @@ export default function RootLayout() {
     }
   }, [session, loading, profileReady, segments, router]);
 
-  if (loading) {
+  if (loading || !themeReady) {
     return (
       <View
         style={{
           flex: 1,
           justifyContent: "center",
           alignItems: "center",
+          backgroundColor: colors.bg,
         }}
       >
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="game/[id]" />
-        <Stack.Screen name="create" options={{ title: "Create" }} />
-        <Stack.Screen name="sign-in" options={{ title: "Sign In" }} />
-        <Stack.Screen name="register" options={{ title: "Register" }} />
-      </Stack>
-    </QueryClientProvider>
+    <ThemeContext.Provider value={themeValue}>
+      <QueryClientProvider client={queryClient}>
+        <StatusBar style={isDark ? "light" : "dark"} />
+        <Stack
+          key={themeVersion}
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.bg },
+          }}
+        >
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="game/[id]" />
+          <Stack.Screen name="create" options={{ title: "Create" }} />
+          <Stack.Screen name="sign-in" options={{ title: "Sign In" }} />
+          <Stack.Screen name="register" options={{ title: "Register" }} />
+        </Stack>
+      </QueryClientProvider>
+    </ThemeContext.Provider>
   );
 }

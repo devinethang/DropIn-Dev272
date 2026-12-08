@@ -1,4 +1,4 @@
-import { colors, styles } from "@/components/universal";
+import { colors, styles, themedStyles } from "@/components/universal";
 import { useCurrentUserId } from "@/hooks/useCurrentUserId";
 import { useGames } from "@/hooks/useGames";
 import {
@@ -24,8 +24,6 @@ import {
   TextInput,
   View,
 } from "react-native";
-
-const ACCENT = "#2F55D4";
 
 function formatWhen(isoDate: string): string {
   return new Date(isoDate).toLocaleString("en-US", {
@@ -283,52 +281,54 @@ export default function Invites() {
   );
 }
 
-const local = StyleSheet.create({
-  sectionLabel: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: colors.primary,
-    marginBottom: 12,
-  },
-  centered: {
-    alignItems: "center",
-    paddingVertical: 32,
-    paddingHorizontal: 24,
-  },
-  emptyTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: colors.text,
-    marginBottom: 8,
-  },
-  emptyText: {
-    fontSize: 14,
-    color: colors.muted,
-    textAlign: "center",
-    lineHeight: 22,
-  },
-  link: { color: ACCENT, fontWeight: "600", marginTop: 4 },
-  label: { fontWeight: "600", color: colors.text, marginBottom: 6 },
-  gameTitle: { fontSize: 16, fontWeight: "700", color: colors.text },
-  gameMeta: { fontSize: 14, color: colors.muted, marginTop: 2 },
-  option: {
-    borderWidth: 1,
-    borderColor: "#D0D5E2",
-    borderRadius: 10,
-    padding: 12,
-    marginBottom: 8,
-  },
-  optionSelected: { borderColor: ACCENT, borderWidth: 2 },
-  row: { flexDirection: "row", gap: 10, marginTop: 12 },
-  flex: { flex: 1, alignItems: "center" },
-  buttonText: { fontSize: 16, color: "#FFFFFF", fontWeight: "600" },
-  outlineButton: {
-    borderWidth: 1,
-    borderColor: ACCENT,
-    borderRadius: 8,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-  },
-  outlineText: { fontSize: 16, color: ACCENT, fontWeight: "600" },
-  error: { color: "#C62828", marginTop: -4, marginBottom: 8 },
-});
+const local = themedStyles(() =>
+  StyleSheet.create({
+    sectionLabel: {
+      fontSize: 16,
+      fontWeight: "600",
+      color: colors.primary,
+      marginBottom: 12,
+    },
+    centered: {
+      alignItems: "center",
+      paddingVertical: 32,
+      paddingHorizontal: 24,
+    },
+    emptyTitle: {
+      fontSize: 20,
+      fontWeight: "700",
+      color: colors.text,
+      marginBottom: 8,
+    },
+    emptyText: {
+      fontSize: 14,
+      color: colors.muted,
+      textAlign: "center",
+      lineHeight: 22,
+    },
+    link: { color: colors.primary, fontWeight: "600", marginTop: 4 },
+    label: { fontWeight: "600", color: colors.text, marginBottom: 6 },
+    gameTitle: { fontSize: 16, fontWeight: "700", color: colors.text },
+    gameMeta: { fontSize: 14, color: colors.muted, marginTop: 2 },
+    option: {
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 10,
+      padding: 12,
+      marginBottom: 8,
+    },
+    optionSelected: { borderColor: colors.primary, borderWidth: 2 },
+    row: { flexDirection: "row", gap: 10, marginTop: 12 },
+    flex: { flex: 1, alignItems: "center" },
+    buttonText: { fontSize: 16, color: "#FFFFFF", fontWeight: "600" },
+    outlineButton: {
+      borderWidth: 1,
+      borderColor: colors.primary,
+      borderRadius: 8,
+      paddingVertical: 10,
+      paddingHorizontal: 16,
+    },
+    outlineText: { fontSize: 16, color: colors.primary, fontWeight: "600" },
+    error: { color: colors.error, marginTop: -4, marginBottom: 8 },
+  }),
+);
