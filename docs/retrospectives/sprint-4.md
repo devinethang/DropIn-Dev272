@@ -91,6 +91,7 @@ A second round of User Acceptance Testing was conducted with two external users.
 
 - alexmorari7: For resolving the keyboard obstruction on the Invites screen, implementing appearance settings and dark mode, and creating updated wireframes and user flows that accurately reflect the final application. His technical knowledge, creativity, and willingness to support the team contributed to the successful completion of the project.
 - devinethang: For coordinating the final application release, updating project documentation and the database schema, preparing the presentation and demonstration, and managing the team's progress throughout the project.
+- Mumtaas: For saving one of our early sprints, ensuring everyone knew what was needed each week, taking over and making sure the user testing was finished, and delivering an amazing final front end.
 
 **Action items for final submission**
 
