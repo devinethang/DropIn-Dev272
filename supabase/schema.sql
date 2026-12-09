@@ -35,6 +35,17 @@ create table public.messages (
   constraint messages_sender_id_fkey foreign KEY (sender_id) references profiles (id)
 ) TABLESPACE pg_default;
 
+alter table public.messages enable row level security;
+grant select, insert on public.messages to authenticated;
+
+create policy "Users read their own messages"
+on public.messages for select to authenticated
+using (auth.uid() = sender_id or auth.uid() = receiver_id);
+
+create policy "Users send as themselves"
+on public.messages for insert to authenticated
+with check (auth.uid() = sender_id);
+
 grant select, insert, update, delete on public.games, public.participants to anon, authenticated;
 
 alter table public.games enable row level security;
