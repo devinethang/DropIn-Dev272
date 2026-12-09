@@ -7,15 +7,21 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarHideOnKeyboard: true,
+        sceneStyle: { backgroundColor: colors.bg },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
         },
+        tabBarItemStyle: {
+          flex: 1,
+        },
         tabBarLabelStyle: {
           fontSize: 11,
           fontWeight: "600",
+          textAlign: "center",
         },
       }}
     >
@@ -26,7 +32,7 @@ export default function TabLayout() {
           tabBarIcon: () => (
             <Image
               source={require("../../../assets/images/home.png")}
-              style={{ width: 25, height: 25 }}
+              style={{ width: 28, height: 28, borderRadius: 14 }}
               resizeMode="contain"
             />
           ),
@@ -40,7 +46,7 @@ export default function TabLayout() {
           tabBarIcon: () => (
             <Image
               source={require("../../../assets/images/explore.png")}
-              style={{ width: 25, height: 25 }}
+              style={{ width: 28, height: 28, borderRadius: 14 }}
               resizeMode="contain"
             />
           ),
@@ -54,7 +60,7 @@ export default function TabLayout() {
           tabBarIcon: () => (
             <Image
               source={require("../../../assets/images/game.png")}
-              style={{ width: 25, height: 25 }}
+              style={{ width: 28, height: 28, borderRadius: 14 }}
               resizeMode="contain"
             />
           ),
@@ -68,7 +74,7 @@ export default function TabLayout() {
           tabBarIcon: () => (
             <Image
               source={require("../../../assets/images/paper-plane.png")}
-              style={{ width: 25, height: 25 }}
+              style={{ width: 28, height: 28, borderRadius: 14 }}
               resizeMode="contain"
             />
           ),
@@ -82,7 +88,7 @@ export default function TabLayout() {
           tabBarIcon: () => (
             <Image
               source={require("../../../assets/images/invite.png")}
-              style={{ width: 25, height: 25 }}
+              style={{ width: 28, height: 28, borderRadius: 14 }}
               resizeMode="contain"
             />
           ),
@@ -96,7 +102,7 @@ export default function TabLayout() {
           tabBarIcon: () => (
             <Image
               source={require("../../../assets/images/profile.png")}
-              style={{ width: 25, height: 25 }}
+              style={{ width: 28, height: 28, borderRadius: 14 }}
               resizeMode="contain"
             />
           ),

@@ -1,5 +1,6 @@
 import { colors, styles } from "@/components/universal";
 import { getSupabase } from "@/lib/supabase";
+import { useTheme } from "@/lib/themeContext";
 import { useMutation } from "@tanstack/react-query";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useState } from "react";
@@ -9,12 +10,14 @@ import {
   Image,
   Pressable,
   ScrollView,
+  Switch,
   Text,
   TextInput,
   View,
 } from "react-native";
 
 export default function ProfileScreen() {
+  const { isDark, setDarkMode } = useTheme();
   const supabase = getSupabase();
   const [userId, setUserId] = useState("");
   const [username, setUsername] = useState("");
@@ -438,9 +441,7 @@ export default function ProfileScreen() {
       contentContainerStyle={styles.ProfileContainer}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.title}>Profile</Text>
-
-      <View style={styles.ProfileHeader}>
+      <View style={[styles.ProfileHeader, { marginTop: 24 }]}>
         <Image
           source={
             avatarUrl
@@ -467,9 +468,18 @@ export default function ProfileScreen() {
         <Text style={styles.cardSub}>{email}</Text>
       </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>About Me</Text>
+      <Text
+        style={{
+          fontSize: 16,
+          fontWeight: "600",
+          color: colors.primary,
+          marginBottom: 12,
+        }}
+      >
+        About Me
+      </Text>
 
+      <View style={styles.card}>
         {editing ? (
           <>
             <Text style={styles.LoginLabel}>Username</Text>
@@ -530,7 +540,41 @@ export default function ProfileScreen() {
         )}
       </View>
 
-      <Text style={styles.label}>Account</Text>
+      <Text
+        style={{
+          fontSize: 16,
+          fontWeight: "600",
+          color: colors.primary,
+          marginTop: 8,
+          marginBottom: 12,
+        }}
+      >
+        Appearance
+      </Text>
+
+      <View style={styles.card}>
+        <View style={styles.ProfileAccountRow}>
+          <Text style={styles.ProfileAccountText}>Dark Mode</Text>
+          <Switch
+            value={isDark}
+            onValueChange={setDarkMode}
+            trackColor={{ false: colors.border, true: colors.primary }}
+            accessibilityLabel="Dark mode"
+          />
+        </View>
+      </View>
+
+      <Text
+        style={{
+          fontSize: 16,
+          fontWeight: "600",
+          color: colors.primary,
+          marginTop: 8,
+          marginBottom: 12,
+        }}
+      >
+        Account
+      </Text>
 
       <View style={styles.card}>
         <Pressable
@@ -549,8 +593,8 @@ export default function ProfileScreen() {
           onPress={handleDeleteAccount}
           disabled={uploading || saving}
         >
-          <Text style={styles.ProfileDeleteText}>Delete Account</Text>
-          <Text style={styles.ProfileDeleteArrow}>›</Text>
+          <Text style={styles.ProfileAccountText}>Delete Account</Text>
+          <Text style={styles.ProfileAccountText}>›</Text>
         </Pressable>
       </View>
     </ScrollView>

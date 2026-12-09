@@ -3,7 +3,7 @@
 // Secret: npx supabase secrets set RESEND_API_KEY=re_...
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const FROM = "DropIn <onboarding@resend.dev>";
+const FROM = "DropIn <invites@mail.dropininvite.com>";
 const TIME_ZONE = "America/Los_Angeles";
 
 function escapeHtml(value: string): string {
@@ -93,11 +93,55 @@ Deno.serve(async (req) => {
         to: [invite.recipient_email],
         subject: `You're invited to ${game.title} on DropIn`,
         html: `
-          <h2>You're invited to ${escapeHtml(game.title)}</h2>
-          <p><strong>Sport:</strong> ${escapeHtml(game.sport)}</p>
-          <p><strong>When:</strong> ${escapeHtml(when)}</p>
-          <p><strong>Where:</strong> ${escapeHtml(game.location)}</p>
-          <p>Open DropIn and sign in with this email address to accept or decline.</p>`,
+          <div style="background:#f8faff; font-family:Arial,sans-serif; padding:24px; text-align:center;">
+            <div style="width:100%; max-width:460px; margin:0 auto;">
+              <img
+                src="https://dropin-confirmation.vercel.app/drop-in-logo.png"
+                alt="Drop In logo"
+                width="82"
+                height="82"
+                style="display:block; margin:0 auto 10px;"
+              />
+
+              <h1 style="color:#2455d6; font-size:38px; font-weight:800; letter-spacing:3px; margin:0;">
+                DROP IN
+              </h1>
+
+              <p style="color:#536b99; font-size:14px; line-height:1.6; margin:8px 0 0;">
+                Find your game. Join the fun.
+              </p>
+
+              <div style="background:#ffffff; border:1px solid #c4cbd9; border-radius:24px; padding:32px 24px; margin-top:26px;">
+                <h2 style="color:#10265c; font-size:26px;">
+                  You're invited!
+                </h2>
+
+                <p style="color:#536b99; font-size:16px; line-height:1.6;">
+                  Your next adventure awaits! You've been invited to join ${escapeHtml(game.title)}.
+                </p>
+
+                <p style="color:#536b99; font-size:16px; line-height:1.6;">
+                  <strong>Sport:</strong> ${escapeHtml(game.sport)}
+                </p>
+
+                <p style="color:#536b99; font-size:16px; line-height:1.6;">
+                  <strong>When:</strong> ${escapeHtml(when)}
+                </p>
+
+                <p style="color:#536b99; font-size:16px; line-height:1.6;">
+                  <strong>Where:</strong> ${escapeHtml(game.location)}
+                </p>
+
+                <p style="color:#536b99; font-size:16px; line-height:1.6;">
+                  Open the Drop In app and sign in with this email address to accept or decline your invitation.
+                </p>
+
+                <p style="color:#2455d6; font-size:16px; line-height:1.6; font-weight:bold; border-top:1px solid #e9eefa; padding-top:20px; margin-top:24px;">
+                  See you on the field!
+                </p>
+              </div>
+            </div>
+          </div>`,
         text:
           `You're invited to ${game.title}\n` +
           `Sport: ${game.sport}\nWhen: ${when}\nWhere: ${game.location}\n\n` +
@@ -106,11 +150,8 @@ Deno.serve(async (req) => {
     });
 
     if (!response.ok) {
+      // Keep the invite "pending" so the recipient still sees it in the app.
       console.error("Resend error", response.status, await response.text());
-      await admin
-        .from("invitations")
-        .update({ status: "failed" })
-        .eq("id", invitationId);
       return Response.json(
         { ok: false, error: "Email could not be sent" },
         { status: 502 },

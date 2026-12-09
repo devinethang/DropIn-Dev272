@@ -1,6 +1,6 @@
 # The Drop In App
 # Description
-Drop In is an app for everyone to get information about local sporting events in their community. It's a place that helps people join in and play sports with their local community members. Users can can create, view, and join local sports events at the press of a button.  
+Drop In is an app for everyone to get information about local sporting events in their community. It's a place that helps people join in and play sports with their local community members. Users can can create, view, and join local sports events at the press of a button. Users' are also able to text their fellow players at anytime. 
 
 # Drop In - Roles
 devinethang (Devin) - Project Manager, UI/UX Designer, and DevOps
@@ -31,6 +31,14 @@ and stores them as timestamps. The API maps participant rows to the app's
 hand-maintained and must be updated or regenerated when the schema changes
 pnpm start - Starts the program
 
+
+# Demo
+https://youtu.be/7WZERXG0vLc
+
+![Demo](DropIn-Gif.gif)
+
+# Presentation
+https://1drv.ms/p/c/e3eb0165e88c4d4c/IQCw3_mFu59ZQ4D-KVlwvYxPAebT1Fy85wng82B8GHTprS8?e=IMZsBM
 
 # Branch and PR Rules
 Main and development require a pull request before merge with at least 1 approval

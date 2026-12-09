@@ -18,6 +18,12 @@ export type ReceivedInvite = {
   game: InviteGame | null;
 };
 
+export type SendInviteResult = {
+  id: string;
+  /** False when the invite was saved but the email couldn't be sent. */
+  emailed: boolean;
+};
+
 async function getSignedInUser() {
   const { data, error } = await getSupabase().auth.getUser();
   if (error || !data.user) {
@@ -32,7 +38,7 @@ export async function sendInvitation({
 }: {
   gameId: string;
   email: string;
-}): Promise<string> {
+}): Promise<SendInviteResult> {
   const supabase = getSupabase();
   const recipient = normalizeEmail(email);
   if (!isValidEmail(recipient)) {
@@ -56,20 +62,13 @@ export async function sendInvitation({
     throw error;
   }
 
+  // The invite is saved, so a registered user sees it on their Invites tab
+  // even if the email can't be sent (for example, Resend's test mode).
   const { error: sendError } = await supabase.functions.invoke("send-invite", {
     body: { invitationId: invite.id },
   });
-  if (sendError) {
-    // Free the slot so the user can try again.
-    await supabase
-      .from("invitations")
-      .update({ status: "failed" })
-      .eq("id", invite.id)
-      .eq("status", "pending");
-    throw new Error("The invite couldn't be emailed. Please try again.");
-  }
 
-  return invite.id;
+  return { id: invite.id, emailed: !sendError };
 }
 
 export async function fetchReceivedInvitations(): Promise<ReceivedInvite[]> {
