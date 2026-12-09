@@ -32,6 +32,14 @@ hand-maintained and must be updated or regenerated when the schema changes
 pnpm start - Starts the program
 
 
+# Demo
+https://youtu.be/7WZERXG0vLc
+
+![Demo](DropIn-Gif.gif)
+
+# Presentation
+https://1drv.ms/p/c/e3eb0165e88c4d4c/IQCw3_mFu59ZQ4D-KVlwvYxPAebT1Fy85wng82B8GHTprS8?e=IMZsBM
+
 # Branch and PR Rules
 Main and development require a pull request before merge with at least 1 approval
 
